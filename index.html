@@ -696,7 +696,9 @@ function initMaterials() {
     thickness: 0.02, transparent: true, opacity: 0.22, side: THREE.DoubleSide, ior: 1.45
   });
   MAT.frame = new THREE.MeshStandardMaterial({ color: 0x4a4f4d, roughness: .5, metalness: .3 });
-  MAT.door = new THREE.MeshStandardMaterial({ color: 0xb99a72, roughness: .65 });
+  MAT.casing = new THREE.MeshStandardMaterial({ color: 0xe8e2d6, roughness: .8 });
+  MAT.metal = new THREE.MeshStandardMaterial({ color: 0xb8b8b0, roughness: .3, metalness: .8 });
+  MAT.door = new THREE.MeshStandardMaterial({ color: 0xcbb08a, roughness: .62 });
   MAT.sofa = new THREE.MeshStandardMaterial({ color: 0x8d9c9a, roughness: 1 });
   MAT.woodF = new THREE.MeshStandardMaterial({ color: 0x8d6e4a, roughness: .75 });
   MAT.white = new THREE.MeshStandardMaterial({ color: 0xf4f3ef, roughness: .8 });
@@ -706,8 +708,38 @@ function initMaterials() {
   MAT.skirt = new THREE.MeshStandardMaterial({ color: 0xf8f5ee, roughness: .7 });
 }
 
+/* ---------- منظر خارج الشباك ---------- */
+let winLights = [];
+function skyMaterial() {
+  if (MAT._sky) return MAT._sky;
+  const cv = document.createElement('canvas');
+  cv.width = 512; cv.height = 320;
+  const c = cv.getContext('2d');
+  const grd = c.createLinearGradient(0, 0, 0, 320);
+  grd.addColorStop(0, '#8dbde3'); grd.addColorStop(0.55, '#d3e6f3'); grd.addColorStop(1, '#f3eee2');
+  c.fillStyle = grd; c.fillRect(0, 0, 512, 320);
+  c.fillStyle = 'rgba(255,255,255,.55)';
+  for (let i = 0; i < 7; i++) {
+    const cx2 = Math.random() * 512, cy2 = 40 + Math.random() * 80;
+    for (let k = 0; k < 5; k++) {
+      c.beginPath(); c.arc(cx2 + k * 26, cy2 + Math.sin(k) * 6, 18 + Math.random() * 8, 0, 6.3); c.fill();
+    }
+  }
+  let x = 0;
+  while (x < 560) {
+    const bw = 38 + Math.random() * 66, bh = 50 + Math.random() * 95;
+    c.fillStyle = 'rgba(140,150,155,' + (0.18 + Math.random() * 0.22).toFixed(2) + ')';
+    c.fillRect(x, 320 - bh - 30, bw, bh);
+    x += bw + 5;
+  }
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  MAT._sky = new THREE.MeshBasicMaterial({ map: t });
+  return MAT._sky;
+}
+
 /* ---------- بناء حيطة بفتحات ---------- */
-function wallGroup(wl, openings) {
+function wallGroup(wl, openings, center) {
   const g = new THREE.Group();
   const len = wl.e - wl.s;
   const isV = wl.orient === 'v';
@@ -739,34 +771,75 @@ function wallGroup(wl, openings) {
       const fr = new THREE.Mesh(new THREE.BoxGeometry(op.to - op.from, 0.06, TH + 0.02), MAT.frame);
       fr.position.set((op.from + op.to) / 2, op.sill + 0.03, 0); g.add(fr);
       const fr2 = fr.clone(); fr2.position.y = op.head - 0.03; g.add(fr2);
-      // سما خارج الشباك — بيدي إحساس نهار قوي
-      const skyMat = new THREE.MeshBasicMaterial({ color: 0xf2f8ff });
-      const skyP = new THREE.Mesh(new THREE.PlaneGeometry(op.to - op.from + 0.9, op.head - op.sill + 0.9), skyMat);
-      skyP.position.set((op.from + op.to) / 2, (op.sill + op.head) / 2, 0.26); g.add(skyP);
-      const skyP2 = skyP.clone(); skyP2.position.z = -0.26; skyP2.rotation.y = Math.PI; g.add(skyP2);
+      // منظر خارجي ورا الشباك
+      [-1, 1].forEach(s => {
+        const bd = new THREE.Mesh(new THREE.PlaneGeometry(op.to - op.from + 9, 7), skyMaterial());
+        bd.position.set((op.from + op.to) / 2, 2.2, s * 4.2);
+        if (s > 0) bd.rotation.y = Math.PI;
+        g.add(bd);
+      });
+      // شمس داخلة من الشباك
+      if (center && winLights.length < 4) {
+        const opc = (op.from + op.to) / 2;
+        const wx = isV ? wl.c : wl.s + opc;
+        const wz = isV ? wl.s + opc : wl.c;
+        let nx = 0, nz = 0;
+        if (isV) nx = (wl.c - center.x) >= 0 ? 1 : -1; else nz = (wl.c - center.z) >= 0 ? 1 : -1;
+        const sp = new THREE.SpotLight(0xfff1d8, 30, 18, 0.85, 0.6, 1.5);
+        sp.position.set(wx + nx * 2.6, 2.2, wz + nz * 2.6);
+        sp.target.position.set(wx - nx * 3.4, 0.02, wz - nz * 3.4);
+        sp.castShadow = true;
+        sp.shadow.mapSize.set(1024, 1024);
+        sp.shadow.bias = -0.0007;
+        sp.shadow.normalBias = 0.03;
+        sp.shadow.camera.near = 0.5;
+        sp.shadow.camera.far = 20;
+        scene.add(sp); scene.add(sp.target);
+        winLights.push(sp);
+      }
     }
     // باب
     if (op.kind === 'door') {
       const dw = op.to - op.from;
-      const leaf = new THREE.Mesh(new THREE.BoxGeometry(dw - 0.05, op.head - 0.06, 0.04), MAT.door);
-      leaf.castShadow = true; leaf.receiveShadow = true;
-      const pivot = new THREE.Group();
-      pivot.position.set(op.from + 0.025, 0, 0);
-      leaf.position.set((dw - 0.05) / 2, (op.head - 0.06) / 2 + 0.01, 0);
-      pivot.add(leaf);
-      const hnd = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.12), MAT.frame);
-      hnd.position.set(dw - 0.14, 1.02, 0.08); leaf.add(hnd);
-      pivot.rotation.y = -Math.PI / 2.15;  // مفتوح
-      g.add(pivot);
-      const jamb = new THREE.Mesh(new THREE.BoxGeometry(dw + 0.1, 0.07, TH + 0.03), MAT.frame);
-      jamb.position.set((op.from + op.to) / 2, op.head, 0); g.add(jamb);
-      [op.from, op.to].forEach((px2, i2) => {
-        const v = new THREE.Mesh(new THREE.BoxGeometry(0.05, op.head, TH + 0.03), MAT.frame);
-        v.position.set(px2 + (i2 ? -0.025 : 0.025), op.head / 2, 0);
-        v.castShadow = true; g.add(v);
+      const dh = op.head;
+      // حلقة الباب على وشّي الحيطة
+      [-1, 1].forEach(s => {
+        const cw = 0.1, zz = s * (TH / 2 + 0.018);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(dw + cw * 2, cw, 0.04), MAT.casing);
+        top.position.set((op.from + op.to) / 2, dh + cw / 2, zz);
+        top.castShadow = true; g.add(top);
+        [op.from - cw / 2, op.to + cw / 2].forEach(px => {
+          const side = new THREE.Mesh(new THREE.BoxGeometry(cw, dh + cw, 0.04), MAT.casing);
+          side.position.set(px, (dh + cw) / 2, zz);
+          side.castShadow = true; g.add(side);
+        });
       });
-      const thr = new THREE.Mesh(new THREE.BoxGeometry(dw, 0.02, TH + 0.04), MAT.frame);
-      thr.position.set((op.from + op.to) / 2, 0.01, 0); g.add(thr);
+      // اللوح
+      const leafW = dw - 0.04, leafH = dh - 0.05;
+      const pivot = new THREE.Group();
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(leafW, leafH, 0.038), MAT.door);
+      panel.position.set(leafW / 2 + 0.02, leafH / 2 + 0.01, 0);
+      panel.castShadow = true; panel.receiveShadow = true;
+      pivot.add(panel);
+      // حشوة اللوح
+      [-1, 1].forEach(s => {
+        const inset = new THREE.Mesh(new THREE.BoxGeometry(leafW - 0.22, leafH - 0.34, 0.012), MAT.casing);
+        inset.position.set(leafW / 2 + 0.02, leafH / 2 + 0.01, s * 0.021);
+        pivot.add(inset);
+      });
+      // المقابض
+      [-1, 1].forEach(s => {
+        const h = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.022, 0.022), MAT.metal);
+        h.position.set(leafW - 0.12, 1.02, s * 0.05);
+        pivot.add(h);
+      });
+      pivot.position.set(op.from + 0.02, 0, 0);
+      pivot.rotation.y = -0.95;
+      g.add(pivot);
+      // عتبة
+      const thr = new THREE.Mesh(new THREE.BoxGeometry(dw, 0.015, TH + 0.05), MAT.casing);
+      thr.position.set((op.from + op.to) / 2, 0.008, 0);
+      g.add(thr);
     }
     t = Math.max(t, op.to);
   });
@@ -821,6 +894,7 @@ function buildWorld() {
     initMaterials();
   }
   wallBoxes = [];
+  winLights = [];
   ceilingGroup = new THREE.Group();
   scene.add(ceilingGroup);
 
@@ -838,6 +912,9 @@ function buildWorld() {
   const maxX = Math.max(...plan.rooms.map(r => r.x + r.w)) + 6;
   const minZ = Math.min(...plan.rooms.map(r => r.z)) - 6;
   const maxZ = Math.max(...plan.rooms.map(r => r.z + r.d)) + 6;
+
+  const pcx = (Math.min(...plan.rooms.map(r => r.x)) + Math.max(...plan.rooms.map(r => r.x + r.w))) / 2;
+  const pcz = (Math.min(...plan.rooms.map(r => r.z)) + Math.max(...plan.rooms.map(r => r.z + r.d))) / 2;
 
   // أرضية خارجية
   const ground = new THREE.Mesh(new THREE.BoxGeometry(maxX - minX, 0.2, maxZ - minZ),
@@ -900,7 +977,7 @@ function buildWorld() {
       o.to = Math.min(len - 0.05, o.to);
       if (o.from >= lastEnd && o.to > o.from + 0.3) { clean.push(o); lastEnd = o.to; }
     });
-    scene.add(wallGroup(wl, clean));
+    scene.add(wallGroup(wl, clean, { x: pcx, z: pcz }));
   });
 
   // شمس
@@ -965,6 +1042,7 @@ function fmInit() {
   FM.plant = S(0x3f6b45, 0.95);
   FM.pot = S(0xb8763f, 0.9);
   FM.rug = S(0xb7ada0, 1);
+  FM.pillow = S(0xc9a06a, 1);
   FM.rug2 = S(0x9aa79f, 1);
   FM.art1 = S(0xc9b58c, 1);
   FM.art2 = S(0x8b9d8f, 1);
@@ -1037,6 +1115,12 @@ function sofa(w) {
   g.add(b3(w, 0.3, d, FM.fabric).translateX(0).translateY(0.24).translateZ(d / 2));
   const back = b3(w, 0.62, 0.18, FM.fabric); back.position.set(0, 0.58, 0.09); g.add(back);
   [-1, 1].forEach(s => { const a = b3(0.15, 0.52, d, FM.fabric); a.position.set(s * (w / 2 - 0.075), 0.42, d / 2); g.add(a); });
+  [[-1, 0.1], [1, -0.12]].forEach(([sgn, tilt]) => {
+    const p = b3(0.38, 0.34, 0.14, FM.pillow);
+    p.position.set(sgn * (w / 2 - 0.42), 0.62, 0.26);
+    p.rotation.z = tilt;
+    g.add(p);
+  });
   const n = Math.max(2, Math.round(w / 0.72));
   const cw = (w - 0.3) / n;
   for (let i = 0; i < n; i++) {
@@ -1102,6 +1186,16 @@ function nightstand() {
   const lamp = c3(0.035, 0.22, FM.brass); lamp.position.set(0, 0.53, 0.2); g.add(lamp);
   const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.16, 14), FM.lamp);
   sh.position.set(0, 0.72, 0.2); g.add(sh);
+  return g;
+}
+
+/* ---------- أباجورة أرضية ---------- */
+function floorLamp() {
+  const g = group();
+  const base = c3(0.16, 0.03, FM.metal); base.position.y = 0.015; g.add(base);
+  const pole = c3(0.018, 1.45, FM.metal); pole.position.y = 0.73; g.add(pole);
+  const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.26, 18), FM.lamp);
+  sh.position.y = 1.55; g.add(sh);
   return g;
 }
 
@@ -1292,6 +1386,8 @@ function furnishRoom(r, scene, ceilG) {
     add(art(Math.min(1.0, sw * 0.55), 0.62, FM.art1), artS, 1.78);
     const cn = place(r, tvS.name, 0.3, 0.3);
     add(plant(1.5), cn, 0);
+    const fl = place(r, sofS.name, 0.35, 0.35);
+    add(floorLamp(), fl, 0);
     const perpL = sides.find(s2 => s2.name !== tvS.name && s2.name !== sofS.name);
     r.__cam = camDiagonal(r, [tvS.name, perpL.name], [sofS.name, OPP[perpL.name]]);
   } else if (r.type === 'bedroom') {
@@ -1498,16 +1594,17 @@ function startRecording() {
   if (!window.MediaRecorder) { toast('التسجيل مش مدعوم في المتصفح ده'); return; }
   try {
     const stream = canvasEl.captureStream(30);
-    const types = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    const types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
     const mime = types.find(t => MediaRecorder.isTypeSupported(t)) || '';
     recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 3_000_000 } : undefined);
     chunks = [];
     recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     recorder.onstop = () => {
-      const blob = new Blob(chunks, { type: 'video/webm' });
+      const isMp4 = (recorder.mimeType || '').indexOf('mp4') >= 0;
+      const blob = new Blob(chunks, { type: isMp4 ? 'video/mp4' : 'video/webm' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'جولة-الشقة.webm';
+      a.download = isMp4 ? 'جولة-الشقة.mp4' : 'جولة-الشقة.webm';
       document.body.appendChild(a); a.click();
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
       recording = false;
@@ -1599,7 +1696,7 @@ document.getElementById('close').addEventListener('click', () => {
 
 /* أدوات فحص سريعة (مش ظاهرة للمستخدم) */
 window.__J = {
-  build: 'v23',
+  build: 'v24',
   rooms: () => plan.rooms.map(r => ({ type: r.type, cam: r.__cam, w: r.w, d: r.d })),
   jump: (x, z, y) => { camPos.set(x, 1.62, z); yaw = y || 0; pitch = -0.06; tourPts = null; updateRoomLabel(); },
   info: () => ({ x: camPos.x, z: camPos.z, yaw, room: document.getElementById('roomName').textContent, rec: recording, tour: !!tourPts })
