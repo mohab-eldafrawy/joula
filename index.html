@@ -771,20 +771,21 @@ function wallGroup(wl, openings, center) {
       const fr = new THREE.Mesh(new THREE.BoxGeometry(op.to - op.from, 0.06, TH + 0.02), MAT.frame);
       fr.position.set((op.from + op.to) / 2, op.sill + 0.03, 0); g.add(fr);
       const fr2 = fr.clone(); fr2.position.y = op.head - 0.03; g.add(fr2);
-      // منظر خارجي ورا الشباك
-      [-1, 1].forEach(s => {
-        const bd = new THREE.Mesh(new THREE.PlaneGeometry(op.to - op.from + 9, 7), skyMaterial());
-        bd.position.set((op.from + op.to) / 2, 2.2, s * 4.2);
-        if (s > 0) bd.rotation.y = Math.PI;
-        g.add(bd);
-      });
+      // منظر خارجي ورا الشباك (على الناحية البرّانية بس)
+      let nx = 0, nz = 0;
+      if (center) {
+        if (isV) nx = (wl.c - center.x) >= 0 ? 1 : -1; else nz = (wl.c - center.z) >= 0 ? 1 : -1;
+      } else { if (isV) nx = 1; else nz = 1; }
+      const sideLocal = isV ? -nx : nz;
+      const bd = new THREE.Mesh(new THREE.PlaneGeometry(op.to - op.from + 1.6, 2.9), skyMaterial());
+      bd.position.set((op.from + op.to) / 2, 2.05, sideLocal * 0.55);
+      if (sideLocal > 0) bd.rotation.y = Math.PI;
+      g.add(bd);
       // شمس داخلة من الشباك
       if (center && winLights.length < 4) {
         const opc = (op.from + op.to) / 2;
         const wx = isV ? wl.c : wl.s + opc;
         const wz = isV ? wl.s + opc : wl.c;
-        let nx = 0, nz = 0;
-        if (isV) nx = (wl.c - center.x) >= 0 ? 1 : -1; else nz = (wl.c - center.z) >= 0 ? 1 : -1;
         const sp = new THREE.SpotLight(0xfff1d8, 30, 18, 0.85, 0.6, 1.5);
         sp.position.set(wx + nx * 2.6, 2.2, wz + nz * 2.6);
         sp.target.position.set(wx - nx * 3.4, 0.02, wz - nz * 3.4);
@@ -1696,7 +1697,7 @@ document.getElementById('close').addEventListener('click', () => {
 
 /* أدوات فحص سريعة (مش ظاهرة للمستخدم) */
 window.__J = {
-  build: 'v24',
+  build: 'v25',
   rooms: () => plan.rooms.map(r => ({ type: r.type, cam: r.__cam, w: r.w, d: r.d })),
   jump: (x, z, y) => { camPos.set(x, 1.62, z); yaw = y || 0; pitch = -0.06; tourPts = null; updateRoomLabel(); },
   info: () => ({ x: camPos.x, z: camPos.z, yaw, room: document.getElementById('roomName').textContent, rec: recording, tour: !!tourPts })
