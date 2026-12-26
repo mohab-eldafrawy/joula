@@ -716,7 +716,7 @@ function skyMaterial() {
   cv.width = 512; cv.height = 320;
   const c = cv.getContext('2d');
   const grd = c.createLinearGradient(0, 0, 0, 320);
-  grd.addColorStop(0, '#8dbde3'); grd.addColorStop(0.55, '#d3e6f3'); grd.addColorStop(1, '#f3eee2');
+  grd.addColorStop(0, '#4a92c8'); grd.addColorStop(0.5, '#8dc0e2'); grd.addColorStop(1, '#dfe9ea');
   c.fillStyle = grd; c.fillRect(0, 0, 512, 320);
   c.fillStyle = 'rgba(255,255,255,.55)';
   for (let i = 0; i < 7; i++) {
@@ -728,7 +728,7 @@ function skyMaterial() {
   let x = 0;
   while (x < 560) {
     const bw = 38 + Math.random() * 66, bh = 50 + Math.random() * 95;
-    c.fillStyle = 'rgba(140,150,155,' + (0.18 + Math.random() * 0.22).toFixed(2) + ')';
+    c.fillStyle = 'rgba(96,108,116,' + (0.35 + Math.random() * 0.3).toFixed(2) + ')';
     c.fillRect(x, 320 - bh - 30, bw, bh);
     x += bw + 5;
   }
@@ -1697,7 +1697,7 @@ document.getElementById('close').addEventListener('click', () => {
 
 /* أدوات فحص سريعة (مش ظاهرة للمستخدم) */
 window.__J = {
-  build: 'v25',
+  build: 'v26',
   rooms: () => plan.rooms.map(r => ({ type: r.type, cam: r.__cam, w: r.w, d: r.d })),
   jump: (x, z, y) => { camPos.set(x, 1.62, z); yaw = y || 0; pitch = -0.06; tourPts = null; updateRoomLabel(); },
   info: () => ({ x: camPos.x, z: camPos.z, yaw, room: document.getElementById('roomName').textContent, rec: recording, tour: !!tourPts })
