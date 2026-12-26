@@ -1735,7 +1735,7 @@ document.getElementById('close').addEventListener('click', () => {
 
 /* أدوات فحص سريعة (مش ظاهرة للمستخدم) */
 window.__J = {
-  build: 'v28perf',
+  build: 'v29perf',
   rooms: () => plan.rooms.map(r => ({ type: r.type, cam: r.__cam, w: r.w, d: r.d })),
   jump: (x, z, y) => { camPos.set(x, 1.62, z); yaw = y || 0; pitch = -0.06; tourPts = null; updateRoomLabel(); },
   bench: (n) => {
@@ -1746,26 +1746,17 @@ window.__J = {
     for (let i = 0; i < n; i++) renderer.render(scene, camera);
     gl.finish();
     const ms = (performance.now() - t0) / n;
-    return { msPerFrame: +ms.toFixed(2), fps: +(1000 / ms).toFixed(1), calls: renderer.info.render.calls, tris: renderer.info.render.triangles, dpr: renderer.getPixelRatio(), px: renderer.domElement.width + 'x' + renderer.domElement.height };
+    let lights = 0, shadowLights = 0;
+    scene.traverse(o => { if (o.isLight) { lights++; if (o.castShadow) shadowLights++; } });
+    return { msPerFrame: +ms.toFixed(2), fps: +(1000 / ms).toFixed(1), calls: renderer.info.render.calls, tris: renderer.info.render.triangles, lights, shadowLights, dpr: renderer.getPixelRatio(), px: renderer.domElement.width + 'x' + renderer.domElement.height };
   },
-  stats: async (pr) => {
+  stats: (pr) => {
     if (pr) { renderer.setPixelRatio(pr); renderer.setSize(canvasEl.clientWidth, canvasEl.clientHeight, false); }
     const r = renderer.info;
     let lights = 0, shadowLights = 0, meshes = 0;
-    scene.traverse(o => {
-      if (o.isLight) { lights++; if (o.castShadow) shadowLights++; }
-      if (o.isMesh) meshes++;
-    });
-    const t0 = performance.now();
-    let frames = 0;
-    await new Promise(res => {
-      const tick = () => { frames++; if (performance.now() - t0 < 2500) requestAnimationFrame(tick); else res(); };
-      requestAnimationFrame(tick);
-    });
-    const dt = (performance.now() - t0) / 1000;
-    return { fps: +(frames / dt).toFixed(1), calls: r.render.calls, tris: r.render.triangles,
-      geoms: r.memory.geometries, tex: r.memory.textures, programs: r.programs.length,
-      lights, shadowLights, meshes, dpr: renderer.getPixelRatio(),
+    scene.traverse(o => { if (o.isLight) { lights++; if (o.castShadow) shadowLights++; } if (o.isMesh) meshes++; });
+    return { calls: r.render.calls, tris: r.render.triangles, geoms: r.memory.geometries, tex: r.memory.textures,
+      programs: r.programs.length, lights, shadowLights, meshes, dpr: renderer.getPixelRatio(),
       px: renderer.domElement.width + 'x' + renderer.domElement.height };
   },
   info: () => ({ x: camPos.x, z: camPos.z, yaw, room: document.getElementById('roomName').textContent, rec: recording, tour: !!tourPts })
