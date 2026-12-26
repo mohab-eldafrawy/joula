@@ -1191,6 +1191,12 @@ function cornerPt(r, a, b) {
   });
   return p;
 }
+/* كاميرا واقفة قصاد الحيطة الرئيسية */
+function camFacing(r, side, len, perp) {
+  const p = place(r, side, len / 2, Math.max(1.2, perp * 0.62));
+  const t = place(r, side, len / 2, 0.45);
+  return camFrom(p.x, p.z, t.x, t.z);
+}
 /* كاميرا من ركن لركن متقابل */
 function camDiagonal(r, fromSides, toSides) {
   const a = cornerPt(r, fromSides[0], fromSides[1]);
@@ -1241,8 +1247,7 @@ function furnishRoom(r, scene, ceilG) {
     add(art(Math.min(1.0, sw * 0.55), 0.62, FM.art1), artS, 1.78);
     const cn = place(r, tvS.name, 0.3, 0.3);
     add(plant(1.5), cn, 0);
-    const perpS = sides.find(s => s.name !== tvS.name && s.name !== sofS.name);
-    r.__cam = camDiagonal(r, [sofS.name, perpS.name], [tvS.name, OPP[perpS.name]]);
+    r.__cam = camFacing(r, sofS.name, sofS.len, depth);
   } else if (r.type === 'bedroom') {
     const bedS = pickSide(sides);
     const perp = (bedS.name === 'n' || bedS.name === 's') ? r.d : r.w;
@@ -1256,7 +1261,7 @@ function furnishRoom(r, scene, ceilG) {
     add(art(0.7, 0.5, FM.art2), place(r, bedS.name, bedS.len / 2, 0.03), 1.85);
     const rg = rug(Math.min(bw + 0.6, r.w - 0.6), Math.min(1.5, r.d - 0.6), FM.rug2);
     rg.position.set(cx, 0.008, cz + 0.25); scene.add(rg);
-    r.__cam = camDiagonal(r, [OPP[bedS.name], wS.name], [bedS.name, OPP[wS.name]]);
+    r.__cam = camFacing(r, bedS.name, bedS.len, perp);
   } else if (r.type === 'kitchen') {
     const runS = sides.slice().sort((a, b) => (b.len - (b.door ? 2 : 0)) - (a.len - (a.door ? 2 : 0)))[0];
     const L = Math.min(runS.len - 0.3, 3.4);
@@ -1269,8 +1274,7 @@ function furnishRoom(r, scene, ceilG) {
       const d = place(r, OPP[runS.name], runS.len / 2, Math.min(perp * 0.6, 1.5));
       add(diningSet(1.15, 0.8), { x: d.x, z: d.z, ry: d.ry }, 0);
     }
-    const perpK = sides.find(s => s.name !== runS.name && s.name !== OPP[runS.name]);
-    r.__cam = camDiagonal(r, [OPP[runS.name], perpK.name], [runS.name, OPP[perpK.name]]);
+    r.__cam = camFacing(r, runS.name, runS.len, perp);
   } else if (r.type === 'bath') {
     const aS = pickSide(sides);
     const bS = pickSide(sides, [aS.name, OPP[aS.name]]);
@@ -1279,8 +1283,8 @@ function furnishRoom(r, scene, ceilG) {
     const sz = Math.min(0.95, Math.min(r.w, r.d) * 0.42);
     const c = place(r, OPP[bS.name], 0.15 + sz / 2, 0.02);
     add(shower(sz), { x: c.x, z: c.z, ry: c.ry }, 0);
-    const vp = place(r, OPP[aS.name], aS.len / 2, 0.75);
-    r.__cam = camFrom(vp.x, vp.z, cx, cz);
+    const pv = place(r, bS.name, bS.len / 2, Math.max(0.9, Math.min(r.w, r.d) * 0.72));
+    r.__cam = camFrom(pv.x, pv.z, cx, cz);
   } else if (r.type === 'hall') {
     const s = pickSide(sides);
     add(console_(), place(r, s.name, s.len / 2, 0.02), 0);
