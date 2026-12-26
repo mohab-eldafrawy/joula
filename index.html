@@ -890,7 +890,7 @@ function buildWorld() {
   const vc = startRoom.__cam || { x: startRoom.x + 0.62, z: startRoom.z + 0.62, yaw: Math.atan2(-(startRoom.w / 2 - 0.62), -(startRoom.d / 2 - 0.62)) };
   camPos.set(vc.x, 1.62, vc.z);
   yaw = vc.yaw;
-  pitch = -0.06;
+  pitch = -0.14;
 
   built = true;
   document.getElementById('loading').style.display = 'none';
@@ -1247,7 +1247,7 @@ function furnishRoom(r, scene, ceilG) {
     add(art(Math.min(1.0, sw * 0.55), 0.62, FM.art1), artS, 1.78);
     const cn = place(r, tvS.name, 0.3, 0.3);
     add(plant(1.5), cn, 0);
-    r.__cam = camFacing(r, sofS.name, sofS.len, depth);
+    r.__cam = camFacing(r, tvS.name, tvS.len, depth);
   } else if (r.type === 'bedroom') {
     const bedS = pickSide(sides);
     const perp = (bedS.name === 'n' || bedS.name === 's') ? r.d : r.w;
