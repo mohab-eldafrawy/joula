@@ -358,19 +358,19 @@ footer b{color:var(--brand)}
     const white = new THREE.MeshStandardMaterial({ color: 0xf2f2ef, roughness: .9 });
     const dark = new THREE.MeshStandardMaterial({ color: 0x39423f, roughness: .7 });
 
-    if (r.name.indexOf('صالة') === 0) {
+    if (r.name.indexOf('صالة') !== -1) {
       addBox(cx, 0.22, r.z + 0.9, Math.min(2.2, r.w * 0.55), 0.44, 0.9, fabric, true);
       addBox(cx, 0.2, r.z + 2.1, 1.0, 0.4, 0.6, wood, true);
       addBox(cx, 0.9, r.z + r.d - 0.25, Math.min(1.8, r.w * 0.45), 0.9, 0.18, dark, false);
-    } else if (r.name.indexOf('مطبخ') === 0) {
+    } else if (r.name.indexOf('مطبخ') !== -1) {
       addBox(r.x + 0.35, 0.45, cz, 0.6, 0.9, r.d * 0.7, white, true);
       addBox(cx + 0.4, 0.45, r.z + 0.35, r.w * 0.5, 0.9, 0.6, white, true);
       addBox(cx + 0.4, 1.55, r.z + 0.3, r.w * 0.5, 0.7, 0.35, wood, false);
-    } else if (r.name.indexOf('غرفة نوم') === 0) {
+    } else if (r.name.indexOf('غرفة نوم') !== -1) {
       addBox(cx, 0.28, cz, Math.min(1.9, r.w * 0.62), 0.55, 1.6, white, true);
       addBox(cx, 0.62, cz - 0.55, Math.min(1.9, r.w * 0.62), 0.15, 0.5, fabric, false);
       addBox(r.x + 0.35, 1.1, cz, 0.55, 2.2, Math.min(1.4, r.d * 0.5), wood, true);
-    } else if (r.name.indexOf('حمام') === 0) {
+    } else if (r.name.indexOf('حمام') !== -1) {
       addBox(cx, 0.22, r.z + 0.5, 0.45, 0.44, 0.6, white, true);
       addBox(cx, 0.42, r.z + r.d - 0.45, 0.55, 0.85, 0.45, white, true);
     } else if (r.name === 'مخزن') {
