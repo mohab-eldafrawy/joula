@@ -1594,6 +1594,7 @@ document.getElementById('close').addEventListener('click', () => {
 
 /* أدوات فحص سريعة (مش ظاهرة للمستخدم) */
 window.__J = {
+  build: 'v22',
   rooms: () => plan.rooms.map(r => ({ type: r.type, cam: r.__cam, w: r.w, d: r.d })),
   jump: (x, z, y) => { camPos.set(x, 1.62, z); yaw = y || 0; pitch = -0.06; tourPts = null; updateRoomLabel(); },
   info: () => ({ x: camPos.x, z: camPos.z, yaw, room: document.getElementById('roomName').textContent, rec: recording, tour: !!tourPts })
