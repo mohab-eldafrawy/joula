@@ -1193,9 +1193,8 @@ function cornerPt(r, a, b) {
 }
 /* كاميرا واقفة قصاد الحيطة الرئيسية */
 function camFacing(r, side, len, perp) {
-  const back = OPP[side];
-  const p = place(r, back, len * 0.28, Math.max(1.0, perp - Math.min(perp - 0.9, 2.3)));
-  const t = place(r, side, len * 0.7, 0.5);
+  const p = place(r, OPP[side], len * 0.25, 0.8);
+  const t = place(r, side, len * 0.62, 0.5);
   return camFrom(p.x, p.z, t.x, t.z);
 }
 /* كاميرا من ركن لركن متقابل */
@@ -1248,7 +1247,7 @@ function furnishRoom(r, scene, ceilG) {
     add(art(Math.min(1.0, sw * 0.55), 0.62, FM.art1), artS, 1.78);
     const cn = place(r, tvS.name, 0.3, 0.3);
     add(plant(1.5), cn, 0);
-    r.__cam = camFacing(r, tvS.name, tvS.len, depth);
+    r.__cam = camFacing(r, sofS.name, sofS.len, depth);
   } else if (r.type === 'bedroom') {
     const bedS = pickSide(sides);
     const perp = (bedS.name === 'n' || bedS.name === 's') ? r.d : r.w;
