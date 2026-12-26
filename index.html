@@ -413,17 +413,20 @@ footer b{color:var(--brand)}
 
   /* ---------- الجولة التلقائية ---------- */
   function buildTourPath() {
-    const pts = [];
     const cy = corridor.z + corridor.d / 2;
-    pts.push({ x: corridor.x + 0.8, z: cy });
+    const pts = [{ x: corridor.x + 0.9, z: cy, look: { x: corridor.x + corridor.w - 0.5, z: cy } }];
     rooms.forEach(r => {
-      const doorZ = (Math.abs((r.z + r.d) - corridor.z) < 0.05) ? r.z + r.d - 0.55 : r.z + 0.55;
-      const doorX = r.x + r.w / 2;
-      pts.push({ x: doorX, z: cy });
-      pts.push({ x: doorX, z: doorZ });
-      pts.push({ x: r.x + r.w / 2, z: r.z + r.d / 2 });
-      pts.push({ x: doorX, z: doorZ });
-      pts.push({ x: doorX, z: cy });
+      const cx = r.x + r.w / 2;
+      const below = Math.abs((r.z + r.d) - corridor.z) < 0.06;
+      const doorZ = below ? r.z + r.d - 0.5 : r.z + 0.5;
+      const farZ = below ? r.z + Math.min(0.9, r.d * 0.35) : r.z + r.d - Math.min(0.9, r.d * 0.35);
+      // نقطة المشي في نص الغرفة (بعيد عن الحيطة شوية في الأوض الصغيرة)
+      const standZ = (below ? Math.min(r.z + r.d - 0.75, r.z + r.d * 0.55) : Math.max(r.z + 0.75, r.z + r.d * 0.45));
+      pts.push({ x: cx, z: cy, look: { x: cx, z: doorZ } });
+      pts.push({ x: cx, z: doorZ, look: { x: cx, z: farZ } });
+      pts.push({ x: cx, z: standZ, look: { x: cx + (r.w > 3 ? 1.1 : 0.3), z: farZ } });
+      pts.push({ x: cx, z: doorZ, look: { x: cx, z: cy } });
+      pts.push({ x: cx, z: cy, look: { x: cx, z: cy } });
     });
     return pts;
   }
@@ -443,9 +446,16 @@ footer b{color:var(--brand)}
     pos.x = a.x + (b.x - a.x) * ease;
     pos.z = a.z + (b.z - a.z) * ease;
     pos.y = 1.6;
-    const dx = b.x - a.x, dz = b.z - a.z;
-    if (Math.abs(dx) + Math.abs(dz) > 0.01) yaw = Math.atan2(-dx, -dz);
-    pitch = -0.03;
+    const look = b.look || b;
+    const tx = look.x - pos.x, tz = look.z - pos.z;
+    if (Math.abs(tx) + Math.abs(tz) > 0.05) {
+      let target = Math.atan2(-tx, -tz);
+      let diff = target - yaw;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      yaw += diff * Math.min(1, dt * 3.2);
+    }
+    pitch = -0.04;
     updateRoomName();
     if (k >= 1) {
       t.i++; t.t = 0;
