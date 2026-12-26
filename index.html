@@ -300,6 +300,19 @@ footer b{color:var(--brand)}
 
     built = true;
     $('loading').style.display = 'none';
+
+    // فتح على غرفة معينة: #r1 و #r2 ...
+    const m = (location.hash || '').match(/^#r(\d+)$/);
+    if (m) {
+      const r = rooms[parseInt(m[1], 10) - 1];
+      if (r) {
+        const below = Math.abs((r.z + r.d) - corridor.z) < 0.06;
+        const farZ = below ? r.z + Math.min(0.9, r.d * 0.35) : r.z + r.d - Math.min(0.9, r.d * 0.35);
+        pos.set(r.x + r.w / 2, 1.6, below ? Math.min(r.z + r.d - 0.8, r.z + r.d * 0.55) : Math.max(r.z + 0.8, r.z + r.d * 0.45));
+        yaw = Math.atan2(-(r.x + r.w / 2 - pos.x), -(farZ - pos.z));
+      }
+    }
+
     updateRoomName();
     resize();
     loop();
