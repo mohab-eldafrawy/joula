@@ -62,11 +62,11 @@ footer b{color:var(--brand)}
 #stage{position:fixed;inset:0;z-index:50;background:#0b1a16;display:none}
 #stage.on{display:block}
 #c{display:block;width:100%;height:100%;touch-action:none}
-.hud{position:absolute;top:0;left:0;right:0;padding:10px 12px;display:flex;gap:7px;align-items:center;pointer-events:none}
+.hud{position:absolute;top:0;left:0;right:0;padding:9px 10px;display:flex;gap:6px;align-items:center;pointer-events:none}
 .hud > *{pointer-events:auto}
-#roomName{background:rgba(0,0,0,.45);color:#fff;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+#roomName{background:rgba(0,0,0,.45);color:#fff;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px);white-space:nowrap;flex:0 0 auto}
 .hud .sp{flex:1}
-.hud button{background:rgba(255,255,255,.94);border:none;color:var(--ink);font-family:inherit;font-weight:800;font-size:12.5px;padding:8px 12px;border-radius:999px;cursor:pointer}
+.hud button{background:rgba(255,255,255,.94);border:none;color:var(--ink);font-family:inherit;font-weight:800;font-size:11.5px;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 #pad{position:absolute;bottom:20px;right:16px;display:grid;grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px 52px;gap:6px}
 #pad button{background:rgba(255,255,255,.9);border:none;border-radius:14px;font-size:19px;font-weight:900;color:var(--brand-dark);font-family:inherit;cursor:pointer}
 #pad .u{grid-area:1/2} #pad .l{grid-area:2/3} #pad .r{grid-area:2/1} #pad .d{grid-area:3/2}
@@ -589,7 +589,6 @@ resizePlan();
 template('2');
 setTimeout(() => { resizePlan(); fitView(); draw(); }, 60);
 
-
 /* ============================================================
    الجزء 3D: خامات، حيطان بفتحات، أرضيات، سقف، إضاءة نهار
    ============================================================ */
@@ -681,6 +680,7 @@ function initMaterials() {
   MAT.dark = new THREE.MeshStandardMaterial({ color: 0x2f3835, roughness: .6 });
   MAT.bed = new THREE.MeshStandardMaterial({ color: 0xf2f1ec, roughness: 1 });
   MAT.rug = new THREE.MeshStandardMaterial({ color: 0xb9b0a2, roughness: 1 });
+  MAT.skirt = new THREE.MeshStandardMaterial({ color: 0xf8f5ee, roughness: .7 });
 }
 
 /* ---------- بناء حيطة بفتحات ---------- */
@@ -734,6 +734,12 @@ function wallGroup(wl, openings) {
   });
   if (t < len - 0.02) { box(len - t, H, TH, (t + len) / 2, H / 2, 0); colSpans.push([t, len]); }
 
+  // بليسك أسفل الحيط
+  colSpans.forEach(([a2, b2]) => {
+    if (b2 - a2 < 0.2) return;
+    box(b2 - a2, 0.09, TH + 0.03, (a2 + b2) / 2, 0.045, 0, MAT.skirt);
+  });
+
   // تصادم لكل جزء صلب (الفتحات بتفضل مفتوحة للمشي)
   const pad = 0.09;
   colSpans.forEach(([a, b]) => {
@@ -745,41 +751,6 @@ function wallGroup(wl, openings) {
   return g;
 }
 
-/* ---------- أثاث ---------- */
-function furnishRoom(r, group) {
-  const cx = r.x + r.w / 2, cz = r.z + r.d / 2;
-  const put = (mesh, x, y, z, ry) => { mesh.position.set(x, y, z); if (ry) mesh.rotation.y = ry; mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh); };
-  const box = (w, h, d, mat) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-
-  if (r.type === 'living') {
-    const sw = Math.min(2.3, r.w * 0.5);
-    put(box(sw, 0.42, 0.95, MAT.sofa), cx, 0.21, r.z + 0.85);
-    put(box(sw, 0.55, 0.2, MAT.sofa), cx, 0.45, r.z + 0.42);
-    put(box(1.05, 0.32, 0.6, MAT.woodF), cx, 0.16, cz + 0.5);
-    put(box(1.6, 0.02, 1.1, MAT.rug), cx, 0.012, cz + 0.4);
-    const tv = box(Math.min(1.5, r.w * 0.4), 0.75, 0.06, MAT.dark);
-    put(tv, cx, 1.25, r.z + r.d - 0.12);
-    put(box(0.9, 0.45, 0.35, MAT.woodF), r.x + 0.6, 0.22, r.z + r.d - 0.35);
-  } else if (r.type === 'bedroom') {
-    const bw = Math.min(1.75, r.w * 0.55), bl = Math.min(2.0, r.d * 0.55);
-    put(box(bw, 0.4, bl, MAT.bed), cx, 0.2, cz + 0.2);
-    put(box(bw, 0.14, bl * 0.32, MAT.white), cx, 0.47, cz + 0.2 - bl * 0.3);
-    put(box(0.55, 2.0, Math.min(1.5, r.d * 0.45), MAT.woodF), r.x + 0.32, 1.0, cz);
-    put(box(0.45, 0.5, 0.45, MAT.woodF), r.x + 0.85, 0.25, cz - 0.8);
-  } else if (r.type === 'kitchen') {
-    put(box(0.6, 0.88, Math.min(r.d - 0.9, 3.2), MAT.white), r.x + 0.33, 0.44, cz);
-    put(box(Math.min(r.w - 0.9, 2.6), 0.88, 0.6, MAT.white), cx + 0.3, 0.44, r.z + 0.33);
-    put(box(Math.min(r.w - 0.9, 2.6), 0.7, 0.35, MAT.woodF), cx + 0.3, 1.65, r.z + 0.22);
-    put(box(0.55, 0.05, 0.55, MAT.dark), r.x + 0.33, 0.9, cz + 0.6);
-  } else if (r.type === 'bath') {
-    put(box(0.45, 0.42, 0.62, MAT.white), cx, 0.21, r.z + 0.45);
-    put(box(0.6, 0.85, 0.42, MAT.white), cx, 0.42, r.z + r.d - 0.4);
-    put(box(0.08, 0.6, 0.9, MAT.glass), r.x + r.w - 0.45, 1.1, cz);
-  } else if (r.type === 'balcony') {
-    put(box(r.w * 0.5, 0.45, 0.45, MAT.woodF), cx, 0.22, cz);
-  }
-}
-
 /* ---------- بناء المشهد ---------- */
 function buildWorld() {
   const canvas = document.getElementById('c');
@@ -789,7 +760,7 @@ function buildWorld() {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.0;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
   }
   renderer.setSize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight, false);
@@ -838,7 +809,7 @@ function buildWorld() {
     cl.position.set(r.x + r.w / 2, H + 0.04, r.z + r.d / 2);
     cl.receiveShadow = true;
     ceilingGroup.add(cl);
-    furnishRoom(r, scene);
+    furnishRoom(r, scene, ceilingGroup);
   });
 
   // الحيطان بفتحاتهم
@@ -880,14 +851,14 @@ function buildWorld() {
 
   // شمس
   if (!sun) {
-    sun = new THREE.DirectionalLight(0xfff2da, 2.6);
+    sun = new THREE.DirectionalLight(0xfff1d6, 2.3);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = 0.03;
     scene.add(sun);
     scene.add(sun.target);
-    scene.add(new THREE.HemisphereLight(0xdff0ff, 0xc9c0ae, 0.55));
+    scene.add(new THREE.HemisphereLight(0xe8f4ff, 0xc9c0ae, 0.38));
     const fill = new THREE.DirectionalLight(0xffffff, 0.35);
     fill.position.set(-8, 6, -6);
     scene.add(fill);
@@ -906,14 +877,389 @@ function buildWorld() {
   const startRoom = plan.rooms.slice().sort((a, b) => b.w * b.d - a.w * a.d)[0];
   camera = new THREE.PerspectiveCamera(66, (canvas.clientWidth || 390) / (canvas.clientHeight || 844), 0.05, 120);
   camera.rotation.order = 'YXZ';
-  camPos.set(startRoom.x + startRoom.w / 2, 1.6, startRoom.z + startRoom.d * 0.75);
-  yaw = 0; pitch = -0.02;
+  const sx = startRoom.x + 0.62, sz = startRoom.z + 0.62;
+  camPos.set(sx, 1.62, sz);
+  yaw = Math.atan2(-(startRoom.x + startRoom.w / 2 - sx), -(startRoom.z + startRoom.d / 2 - sz));
+  pitch = -0.04;
 
   built = true;
   document.getElementById('loading').style.display = 'none';
   updateRoomLabel();
 }
 
+/* ============================================================
+   الأثاث — نماذج مبنية من صناديق وأسطوانات بمقاسات حقيقية
+   ============================================================ */
+const _BOXG = new THREE.BoxGeometry(1, 1, 1);
+const FM = {};
+
+function fmInit() {
+  if (FM.done) return;
+  FM.done = true;
+  const S = (color, rough, metal) => new THREE.MeshStandardMaterial({ color, roughness: rough === undefined ? 0.9 : rough, metalness: metal || 0 });
+  FM.fabric = S(0x8fa0a0, 1);
+  FM.fabric2 = S(0xb9a98f, 1);
+  FM.cream = S(0xf1ece1, 1);
+  FM.wood = S(0x8a6844, 0.7);
+  FM.woodD = S(0x5f4630, 0.65);
+  FM.marble = S(0xe9e6df, 0.25, 0.05);
+  FM.white = S(0xf7f6f2, 0.6);
+  FM.dark = S(0x2c3331, 0.5, 0.2);
+  FM.metal = S(0x9aa3a0, 0.35, 0.7);
+  FM.brass = S(0xb9902f, 0.35, 0.7);
+  FM.plant = S(0x3f6b45, 0.95);
+  FM.pot = S(0xb8763f, 0.9);
+  FM.rug = S(0xb7ada0, 1);
+  FM.rug2 = S(0x9aa79f, 1);
+  FM.art1 = S(0xc9b58c, 1);
+  FM.art2 = S(0x8b9d8f, 1);
+  FM.glass = new THREE.MeshPhysicalMaterial({ color: 0xe3f0f3, roughness: 0.05, transmission: 0.9, thickness: 0.01, transparent: true, opacity: 0.45, side: THREE.DoubleSide, ior: 1.45 });
+  FM.lamp = new THREE.MeshStandardMaterial({ color: 0xfff6e2, emissive: 0xffe9c2, emissiveIntensity: 1.6, roughness: 0.6 });
+  FM.tv = new THREE.MeshStandardMaterial({ color: 0x111614, roughness: 0.25, metalness: 0.4 });
+}
+
+function b3(w, h, d, mat) {
+  const m = new THREE.Mesh(_BOXG, mat);
+  m.scale.set(w, h, d);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function c3(r, h, mat) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 16), mat);
+  m.scale.y = h;
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function group() { return new THREE.Group(); }
+
+/* ---------- حدود الغرفة وحيطانها ---------- */
+function roomSides(r) {
+  const out = [];
+  const mk = (name, orient, c, a0, a1) => {
+    const len = a1 - a0;
+    let door = false, win = false;
+    const hit = (list) => list.some(o => o.orient === orient && Math.abs(o.c - c) < 0.06 && o.pos > a0 + 0.15 && o.pos < a1 - 0.15);
+    door = hit(plan.doors);
+    win = hit(plan.windows);
+    const shared = plan.rooms.some(o => {
+      if (o === r) return false;
+      if (orient === 'h') {
+        const ez = Math.abs(o.z - c) < 0.06 ? o.z : Math.abs(o.z + o.d - c) < 0.06 ? o.z + o.d : null;
+        return ez !== null && Math.min(a1, o.x + o.w) - Math.max(a0, o.x) > 0.5;
+      }
+      const ex = Math.abs(o.x - c) < 0.06 ? o.x : Math.abs(o.x + o.w - c) < 0.06 ? o.x + o.w : null;
+      return ex !== null && Math.min(a1, o.z + o.d) - Math.max(a0, o.z) > 0.5;
+    });
+    if (shared && len > 1.4 && !door) door = true; // الباب التلقائي بين الغرف
+    out.push({ name, orient, c, a0, a1, len, door, win, shared });
+  };
+  mk('n', 'h', r.z, r.x, r.x + r.w);
+  mk('s', 'h', r.z + r.d, r.x, r.x + r.w);
+  mk('w', 'v', r.x, r.z, r.z + r.d);
+  mk('e', 'v', r.x + r.w, r.z, r.z + r.d);
+  return out;
+}
+
+/* نقطة على حيطة: u على طول الحيطة من أولها، v بعيد عن الحيطة لجوّه */
+function place(r, side, u, v) {
+  if (side === 'n') return { x: r.x + u, z: r.z + v, ry: 0 };
+  if (side === 's') return { x: r.x + r.w - u, z: r.z + r.d - v, ry: Math.PI };
+  if (side === 'w') return { x: r.x + v, z: r.z + u, ry: Math.PI / 2 };
+  return { x: r.x + r.w - v, z: r.z + r.d - u, ry: -Math.PI / 2 };
+}
+
+function putAt(parent, obj, p, y) {
+  obj.position.set(p.x, y || 0, p.z);
+  obj.rotation.y = p.ry;
+  parent.add(obj);
+  return obj;
+}
+
+/* ---------- كنبة ---------- */
+function sofa(w) {
+  const g = group();
+  const d = 0.92;
+  g.add(b3(w, 0.3, d, FM.fabric).translateX(0).translateY(0.24).translateZ(d / 2));
+  const back = b3(w, 0.62, 0.18, FM.fabric); back.position.set(0, 0.58, 0.09); g.add(back);
+  [-1, 1].forEach(s => { const a = b3(0.15, 0.52, d, FM.fabric); a.position.set(s * (w / 2 - 0.075), 0.42, d / 2); g.add(a); });
+  const n = Math.max(2, Math.round(w / 0.72));
+  const cw = (w - 0.3) / n;
+  for (let i = 0; i < n; i++) {
+    const c = b3(cw - 0.03, 0.17, d * 0.72, FM.fabric2);
+    c.position.set(-w / 2 + 0.15 + cw * (i + 0.5), 0.47, d * 0.6);
+    g.add(c);
+  }
+  return g;
+}
+
+/* ---------- ترابيزة قهوة ---------- */
+function coffeeTable(w, d) {
+  const g = group();
+  const top = b3(w, 0.05, d, FM.wood); top.position.set(0, 0.4, d / 2); g.add(top);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+    const l = b3(0.05, 0.4, 0.05, FM.woodD);
+    l.position.set(sx * (w / 2 - 0.06), 0.2, d / 2 + sz * (d / 2 - 0.06));
+    g.add(l);
+  });
+  return g;
+}
+
+/* ---------- وحدة تلفزيون + تلفزيون ---------- */
+function tvWall(w) {
+  const g = group();
+  const cab = b3(w, 0.42, 0.38, FM.wood); cab.position.set(0, 0.21, 0.19); g.add(cab);
+  const tv = b3(Math.min(1.25, w * 0.8), 0.72, 0.05, FM.tv); tv.position.set(0, 1.28, 0.06); g.add(tv);
+  return g;
+}
+
+/* ---------- سرير ---------- */
+function bed(w, l) {
+  const g = group();
+  const head = b3(w + 0.18, 1.05, 0.07, FM.woodD); head.position.set(0, 0.55, 0.035); g.add(head);
+  const fr = b3(w + 0.06, 0.26, l, FM.wood); fr.position.set(0, 0.15, l / 2 + 0.07); g.add(fr);
+  const mat = b3(w, 0.24, l - 0.12, FM.white); mat.position.set(0, 0.38, l / 2 + 0.07); g.add(mat);
+  const duv = b3(w + 0.04, 0.13, l * 0.6, FM.fabric2); duv.position.set(0, 0.52, l * 0.66 + 0.07); g.add(duv);
+  [-1, 1].forEach(s => {
+    const p = b3(w * 0.42, 0.16, 0.34, FM.cream);
+    p.position.set(s * w * 0.24, 0.54, 0.42);
+    g.add(p);
+  });
+  return g;
+}
+
+/* ---------- دولاب ---------- */
+function wardrobe(w) {
+  const g = group();
+  const body = b3(w, 2.15, 0.6, FM.cream); body.position.set(0, 1.075, 0.3); g.add(body);
+  [-1, 1].forEach(s => {
+    const d = b3(w / 2 - 0.04, 2.05, 0.03, FM.wood);
+    d.position.set(s * w / 4, 1.075, 0.615); g.add(d);
+    const h = b3(0.025, 0.22, 0.025, FM.brass);
+    h.position.set(s * 0.07, 1.1, 0.64); g.add(h);
+  });
+  return g;
+}
+
+/* ---------- كومودينو + لمبة ---------- */
+function nightstand() {
+  const g = group();
+  const b = b3(0.44, 0.42, 0.4, FM.wood); b.position.set(0, 0.21, 0.2); g.add(b);
+  const lamp = c3(0.035, 0.22, FM.brass); lamp.position.set(0, 0.53, 0.2); g.add(lamp);
+  const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.16, 14), FM.lamp);
+  sh.position.set(0, 0.72, 0.2); g.add(sh);
+  return g;
+}
+
+/* ---------- سجادة ---------- */
+function rug(w, d, mat) {
+  const m = b3(w, 0.012, d, mat || FM.rug);
+  m.castShadow = false;
+  return m;
+}
+
+/* ---------- نبات ---------- */
+function plant(h) {
+  const g = group();
+  const pot = c3(0.16, 0.32, FM.pot); pot.position.y = 0.16; g.add(pot);
+  const trunk = c3(0.025, h * 0.5, FM.woodD); trunk.position.y = h * 0.35; g.add(trunk);
+  for (let i = 0; i < 5; i++) {
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.16 + Math.random() * 0.1, 10, 8), FM.plant);
+    s.position.set((Math.random() - 0.5) * 0.35, h * 0.6 + Math.random() * h * 0.35, (Math.random() - 0.5) * 0.35);
+    s.castShadow = true;
+    g.add(s);
+  }
+  return g;
+}
+
+/* ---------- لوحة على الحيطة ---------- */
+function art(w, h, mat) {
+  const g = group();
+  const f = b3(w, h, 0.035, FM.woodD); f.position.set(0, 0, 0.018); g.add(f);
+  const c = b3(w - 0.09, h - 0.09, 0.02, mat || FM.art1); c.position.set(0, 0, 0.04); g.add(c);
+  return g;
+}
+
+/* ---------- مطبخ: كابينة كاملة على حيطة ---------- */
+function kitchenRun(L) {
+  const g = group();
+  const base = b3(L, 0.8, 0.58, FM.cream); base.position.set(0, 0.4, 0.29); g.add(base);
+  const top = b3(L + 0.04, 0.06, 0.62, FM.marble); top.position.set(0, 0.83, 0.31); g.add(top);
+  const back = b3(L, 0.52, 0.02, FM.marble); back.position.set(0, 1.12, 0.02); g.add(back);
+  const up = b3(L * 0.62, 0.62, 0.32, FM.cream); up.position.set(-L * 0.16, 1.92, 0.16); g.add(up);
+  const sink = b3(0.52, 0.03, 0.36, FM.metal); sink.position.set(-L * 0.28, 0.845, 0.3); g.add(sink);
+  const tap = c3(0.02, 0.26, FM.metal); tap.position.set(-L * 0.28, 1.0, 0.12); g.add(tap);
+  const hob = b3(0.56, 0.02, 0.44, FM.dark); hob.position.set(L * 0.26, 0.865, 0.3); g.add(hob);
+  return g;
+}
+
+/* ---------- ترابيزة سفرة + كراسي ---------- */
+function diningSet(w, d) {
+  const g = group();
+  const top = b3(w, 0.06, d, FM.wood); top.position.set(0, 0.73, 0); g.add(top);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+    const l = b3(0.06, 0.73, 0.06, FM.woodD);
+    l.position.set(sx * (w / 2 - 0.08), 0.365, sz * (d / 2 - 0.08));
+    g.add(l);
+  });
+  const chair = (x, z, ry) => {
+    const c = group();
+    const seat = b3(0.42, 0.06, 0.42, FM.fabric2); seat.position.y = 0.45; c.add(seat);
+    const back = b3(0.42, 0.48, 0.05, FM.wood); back.position.set(0, 0.69, -0.19); c.add(back);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+      const l = b3(0.035, 0.45, 0.035, FM.woodD);
+      l.position.set(sx * 0.17, 0.225, sz * 0.17); c.add(l);
+    });
+    c.position.set(x, 0, z); c.rotation.y = ry; g.add(c);
+  };
+  chair(-w * 0.28, -d / 2 - 0.28, 0); chair(w * 0.28, -d / 2 - 0.28, 0);
+  chair(-w * 0.28, d / 2 + 0.28, Math.PI); chair(w * 0.28, d / 2 + 0.28, Math.PI);
+  return g;
+}
+
+/* ---------- حمام ---------- */
+function toilet() {
+  const g = group();
+  const base = b3(0.36, 0.38, 0.52, FM.white); base.position.set(0, 0.19, 0.26); g.add(base);
+  const seat = b3(0.4, 0.06, 0.5, FM.white); seat.position.set(0, 0.41, 0.28); g.add(seat);
+  const tank = b3(0.4, 0.42, 0.16, FM.white); tank.position.set(0, 0.62, 0.1); g.add(tank);
+  return g;
+}
+function vanity() {
+  const g = group();
+  const cab = b3(0.72, 0.78, 0.44, FM.wood); cab.position.set(0, 0.39, 0.22); g.add(cab);
+  const top = b3(0.76, 0.05, 0.46, FM.marble); top.position.set(0, 0.8, 0.23); g.add(top);
+  const basin = b3(0.44, 0.1, 0.3, FM.white); basin.position.set(0, 0.85, 0.24); g.add(basin);
+  const mir = b3(0.62, 0.82, 0.03, FM.glass); mir.position.set(0, 1.62, 0.03); g.add(mir);
+  const tap = c3(0.018, 0.2, FM.metal); tap.position.set(0, 0.92, 0.1); g.add(tap);
+  return g;
+}
+function shower(sz) {
+  const g = group();
+  const tray = b3(sz, 0.06, sz, FM.marble); tray.position.set(0, 0.03, sz / 2); g.add(tray);
+  const gl1 = b3(sz, 1.9, 0.02, FM.glass); gl1.position.set(0, 0.98, sz); g.add(gl1);
+  const gl2 = b3(0.02, 1.9, sz * 0.6, FM.glass); gl2.position.set(sz / 2, 0.98, sz * 0.3); g.add(gl2);
+  const head = c3(0.02, 0.3, FM.metal); head.position.set(-sz * 0.3, 2.0, 0.06); g.add(head);
+  return g;
+}
+
+/* ---------- كونسولة ممر ---------- */
+function console_() {
+  const g = group();
+  const top = b3(0.9, 0.05, 0.32, FM.wood); top.position.set(0, 0.8, 0.16); g.add(top);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+    const l = b3(0.04, 0.8, 0.04, FM.woodD);
+    l.position.set(sx * 0.4, 0.4, 0.16 + sz * 0.12); g.add(l);
+  });
+  return g;
+}
+
+/* ---------- كرسي بلكونة ---------- */
+function patioChair() {
+  const g = group();
+  const seat = b3(0.44, 0.06, 0.44, FM.wood); seat.position.y = 0.42; g.add(seat);
+  const back = b3(0.44, 0.45, 0.05, FM.wood); back.position.set(0, 0.65, -0.19); g.add(back);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+    const l = b3(0.04, 0.42, 0.04, FM.metal);
+    l.position.set(sx * 0.18, 0.21, sz * 0.18); g.add(l);
+  });
+  return g;
+}
+
+/* ---------- اختيار حيطة مناسبة ---------- */
+function sideRank(s) {
+  let k = 0;
+  if (!s.door) k += 5;
+  if (!s.win) k += 3;
+  if (!s.shared) k += 2;
+  k += Math.min(s.len, 6) * 0.15;
+  return k;
+}
+function pickSide(sides, exclude) {
+  const arr = sides.filter(s => !exclude || exclude.indexOf(s.name) < 0);
+  arr.sort((a, b) => sideRank(b) - sideRank(a));
+  return arr[0];
+}
+const OPP = { n: 's', s: 'n', w: 'e', e: 'w' };
+
+/* ---------- تأثيث غرفة ---------- */
+function furnishRoom(r, scene, ceilG) {
+  fmInit();
+  const sides = roomSides(r);
+  const cx = r.x + r.w / 2, cz = r.z + r.d / 2;
+  const add = (obj, p, y) => putAt(scene, obj, p, y);
+
+  if (r.type === 'living') {
+    const tvS = pickSide(sides);
+    const depth = (tvS.name === 'n' || tvS.name === 's') ? r.d : r.w;
+    const tvW = Math.min(1.9, tvS.len - 0.7);
+    add(tvWall(tvW), place(r, tvS.name, tvS.len / 2, 0.04), 0);
+    const sofS = sides.find(s => s.name === OPP[tvS.name]);
+    const sw = Math.min(2.35, sofS.len - 0.8);
+    add(sofa(sw), place(r, sofS.name, sofS.len / 2, 0.08), 0);
+    if (depth > 2.6) {
+      const mid = place(r, sofS.name, sofS.len / 2, Math.min(depth * 0.55, 1.75));
+      add(coffeeTable(Math.min(1.05, sw * 0.5), 0.55), { x: mid.x, z: mid.z, ry: mid.ry }, 0);
+      const rg = rug(Math.min(sw * 1.1, sofS.len - 0.5), Math.min(depth * 0.55, 1.9), FM.rug);
+      rg.position.set(mid.x, 0.008, mid.z); rg.rotation.y = mid.ry; scene.add(rg);
+    }
+    const artS = place(r, sofS.name, sofS.len / 2, 0.035);
+    add(art(Math.min(1.0, sw * 0.55), 0.62, FM.art1), artS, 1.78);
+    const cn = place(r, tvS.name, 0.3, 0.3);
+    add(plant(1.5), cn, 0);
+  } else if (r.type === 'bedroom') {
+    const bedS = pickSide(sides);
+    const perp = (bedS.name === 'n' || bedS.name === 's') ? r.d : r.w;
+    const bw = Math.max(1.1, Math.min(1.7, bedS.len - 1.2));
+    const bl = Math.max(1.8, Math.min(2.05, perp - 0.95));
+    add(bed(bw, bl), place(r, bedS.name, bedS.len / 2, 0.07), 0);
+    [-1, 1].forEach(s => add(nightstand(), place(r, bedS.name, bedS.len / 2 + s * (bw / 2 + 0.28), 0.05), 0));
+    const wS = pickSide(sides, [bedS.name, OPP[bedS.name]]);
+    const ww = Math.max(0.9, Math.min(1.5, wS.len - 0.9));
+    add(wardrobe(ww), place(r, wS.name, Math.max(ww / 2 + 0.2, wS.len * 0.62), 0.03), 0);
+    add(art(0.7, 0.5, FM.art2), place(r, bedS.name, bedS.len / 2, 0.03), 1.85);
+    const rg = rug(Math.min(bw + 0.6, r.w - 0.6), Math.min(1.5, r.d - 0.6), FM.rug2);
+    rg.position.set(cx, 0.008, cz + 0.25); scene.add(rg);
+  } else if (r.type === 'kitchen') {
+    const runS = sides.slice().sort((a, b) => (b.len - (b.door ? 2 : 0)) - (a.len - (a.door ? 2 : 0)))[0];
+    const L = Math.min(runS.len - 0.3, 3.4);
+    add(kitchenRun(L), place(r, runS.name, runS.len / 2, 0.02), 0);
+    const fr = group();
+    const body = b3(0.68, 1.78, 0.66, FM.metal); body.position.set(0, 0.89, 0.33); fr.add(body);
+    add(fr, place(r, runS.name, runS.len / 2 + L / 2 + 0.42, 0.02), 0);
+    const perp = (runS.name === 'n' || runS.name === 's') ? r.d : r.w;
+    if (perp > 2.9 && runS.len > 2.6) {
+      const d = place(r, OPP[runS.name], runS.len / 2, Math.min(perp * 0.6, 1.5));
+      add(diningSet(1.15, 0.8), { x: d.x, z: d.z, ry: d.ry }, 0);
+    }
+  } else if (r.type === 'bath') {
+    const aS = pickSide(sides);
+    const bS = pickSide(sides, [aS.name, OPP[aS.name]]);
+    add(toilet(), place(r, aS.name, Math.min(0.62, aS.len * 0.3), 0.02), 0);
+    add(vanity(), place(r, bS.name, Math.min(0.85, bS.len * 0.35), 0.02), 0);
+    const sz = Math.min(0.95, Math.min(r.w, r.d) * 0.42);
+    const c = place(r, OPP[bS.name], 0.15 + sz / 2, 0.02);
+    add(shower(sz), { x: c.x, z: c.z, ry: c.ry }, 0);
+  } else if (r.type === 'hall') {
+    const s = pickSide(sides);
+    add(console_(), place(r, s.name, s.len / 2, 0.02), 0);
+    add(art(0.6, 0.8, FM.art2), place(r, s.name, s.len / 2, 0.03), 1.55);
+  } else if (r.type === 'balcony') {
+    add(patioChair(), { x: cx - 0.45, z: cz, ry: -Math.PI / 2 }, 0);
+    add(patioChair(), { x: cx + 0.45, z: cz, ry: Math.PI / 2 }, 0);
+    add(plant(1.1), { x: r.x + 0.4, z: r.z + 0.4, ry: 0 }, 0);
+  }
+
+  // نجفة + لمبة الغرفة
+  const lampG = group();
+  const base = c3(0.16, 0.05, FM.brass); base.position.y = -0.02; lampG.add(base);
+  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.14, 18), FM.lamp);
+  bowl.position.y = -0.12; lampG.add(bowl);
+  lampG.position.set(cx, H - 0.06, cz);
+  (ceilG || scene).add(lampG);
+  const pl = new THREE.PointLight(0xffeccd, 9, Math.max(r.w, r.d) * 2.4, 2);
+  pl.position.set(cx, H - 0.45, cz);
+  scene.add(pl);
+}
 
 /* ============================================================
    الكاميرا والمشي والجولة والتسجيل
@@ -1138,8 +1484,10 @@ document.getElementById('doll').addEventListener('click', () => {
     const minX = Math.min(...plan.rooms.map(r => r.x)), maxX = Math.max(...plan.rooms.map(r => r.x + r.w));
     const minZ = Math.min(...plan.rooms.map(r => r.z)), maxZ = Math.max(...plan.rooms.map(r => r.z + r.d));
     const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
-    const span = Math.max(maxX - minX, maxZ - minZ);
-    camera.position.set(cx, span * 1.15 + 2, cz + 0.01);
+    const vFov = camera.fov * Math.PI / 180;
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * (camera.aspect || 0.5));
+    const dist = Math.max((maxX - minX) / 2 / Math.tan(hFov / 2), (maxZ - minZ) / 2 / Math.tan(vFov / 2)) * 1.22;
+    camera.position.set(cx, dist, cz + 0.01);
     camera.rotation.set(-Math.PI / 2, 0, 0);
     toast('منظر علوي — دوس تاني للرجوع');
   } else if (savedCam) {
