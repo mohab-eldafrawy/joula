@@ -885,12 +885,12 @@ function buildWorld() {
 
   // كاميرا
   const startRoom = plan.rooms.slice().sort((a, b) => b.w * b.d - a.w * a.d)[0];
-  camera = new THREE.PerspectiveCamera(66, (canvas.clientWidth || 390) / (canvas.clientHeight || 844), 0.05, 120);
+  camera = new THREE.PerspectiveCamera(70, (canvas.clientWidth || 390) / (canvas.clientHeight || 844), 0.05, 120);
   camera.rotation.order = 'YXZ';
   const vc = startRoom.__cam || { x: startRoom.x + 0.62, z: startRoom.z + 0.62, yaw: Math.atan2(-(startRoom.w / 2 - 0.62), -(startRoom.d / 2 - 0.62)) };
   camPos.set(vc.x, 1.62, vc.z);
   yaw = vc.yaw;
-  pitch = -0.03;
+  pitch = -0.06;
 
   built = true;
   document.getElementById('loading').style.display = 'none';
@@ -1180,6 +1180,26 @@ function camFrom(px, pz, tx, tz) {
   return { x: px, z: pz, yaw: Math.atan2(-(tx - px), -(tz - pz)) };
 }
 
+/* ركن الغرفة من اسمين لحيطين */
+function cornerPt(r, a, b) {
+  const p = { x: 0, z: 0 };
+  [a, b].forEach(n => {
+    if (n === 'n') p.z = r.z;
+    if (n === 's') p.z = r.z + r.d;
+    if (n === 'w') p.x = r.x;
+    if (n === 'e') p.x = r.x + r.w;
+  });
+  return p;
+}
+/* كاميرا من ركن لركن متقابل */
+function camDiagonal(r, fromSides, toSides) {
+  const a = cornerPt(r, fromSides[0], fromSides[1]);
+  const b = cornerPt(r, toSides[0], toSides[1]);
+  const cx = r.x + r.w / 2, cz = r.z + r.d / 2;
+  const p = { x: a.x + (a.x < cx ? 0.8 : -0.8), z: a.z + (a.z < cz ? 0.8 : -0.8) };
+  return camFrom(p.x, p.z, b.x + (b.x < cx ? 0.9 : -0.9), b.z + (b.z < cz ? 0.9 : -0.9));
+}
+
 /* ---------- اختيار حيطة مناسبة ---------- */
 function sideRank(s) {
   let k = 0;
@@ -1221,9 +1241,8 @@ function furnishRoom(r, scene, ceilG) {
     add(art(Math.min(1.0, sw * 0.55), 0.62, FM.art1), artS, 1.78);
     const cn = place(r, tvS.name, 0.3, 0.3);
     add(plant(1.5), cn, 0);
-    const vp = place(r, tvS.name, tvS.len / 2, Math.min(1.0, depth * 0.3));
-    const sp = place(r, sofS.name, sofS.len / 2, 0.6);
-    r.__cam = camFrom(vp.x, vp.z, sp.x, sp.z);
+    const perpS = sides.find(s => s.name !== tvS.name && s.name !== sofS.name);
+    r.__cam = camDiagonal(r, [sofS.name, perpS.name], [tvS.name, OPP[perpS.name]]);
   } else if (r.type === 'bedroom') {
     const bedS = pickSide(sides);
     const perp = (bedS.name === 'n' || bedS.name === 's') ? r.d : r.w;
@@ -1237,9 +1256,7 @@ function furnishRoom(r, scene, ceilG) {
     add(art(0.7, 0.5, FM.art2), place(r, bedS.name, bedS.len / 2, 0.03), 1.85);
     const rg = rug(Math.min(bw + 0.6, r.w - 0.6), Math.min(1.5, r.d - 0.6), FM.rug2);
     rg.position.set(cx, 0.008, cz + 0.25); scene.add(rg);
-    const vp = place(r, OPP[bedS.name], bedS.len / 2, Math.max(0.7, perp - 0.9));
-    const bp = place(r, bedS.name, bedS.len / 2, 0.5);
-    r.__cam = camFrom(vp.x, vp.z, bp.x, bp.z);
+    r.__cam = camDiagonal(r, [OPP[bedS.name], wS.name], [bedS.name, OPP[wS.name]]);
   } else if (r.type === 'kitchen') {
     const runS = sides.slice().sort((a, b) => (b.len - (b.door ? 2 : 0)) - (a.len - (a.door ? 2 : 0)))[0];
     const L = Math.min(runS.len - 0.3, 3.4);
@@ -1252,9 +1269,8 @@ function furnishRoom(r, scene, ceilG) {
       const d = place(r, OPP[runS.name], runS.len / 2, Math.min(perp * 0.6, 1.5));
       add(diningSet(1.15, 0.8), { x: d.x, z: d.z, ry: d.ry }, 0);
     }
-    const vp = place(r, OPP[runS.name], runS.len / 2, Math.max(0.7, perp - 0.8));
-    const kp = place(r, runS.name, runS.len / 2, 0.4);
-    r.__cam = camFrom(vp.x, vp.z, kp.x, kp.z);
+    const perpK = sides.find(s => s.name !== runS.name && s.name !== OPP[runS.name]);
+    r.__cam = camDiagonal(r, [OPP[runS.name], perpK.name], [runS.name, OPP[perpK.name]]);
   } else if (r.type === 'bath') {
     const aS = pickSide(sides);
     const bS = pickSide(sides, [aS.name, OPP[aS.name]]);
@@ -1528,6 +1544,13 @@ document.getElementById('close').addEventListener('click', () => {
   tourPts = null;
   if (raf) { cancelAnimationFrame(raf); raf = null; }
 });
+
+/* أدوات فحص سريعة (مش ظاهرة للمستخدم) */
+window.__J = {
+  rooms: () => plan.rooms.map(r => ({ type: r.type, cam: r.__cam, w: r.w, d: r.d })),
+  jump: (x, z, y) => { camPos.set(x, 1.62, z); yaw = y || 0; pitch = -0.06; tourPts = null; updateRoomLabel(); },
+  info: () => ({ x: camPos.x, z: camPos.z, yaw, room: document.getElementById('roomName').textContent, rec: recording, tour: !!tourPts })
+};
 
 document.getElementById('start').addEventListener('click', () => {
   if (plan.rooms.length < 1) { alert('ارسم غرفة الأول'); return; }
