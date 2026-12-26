@@ -1193,8 +1193,8 @@ function cornerPt(r, a, b) {
 }
 /* كاميرا واقفة قصاد الحيطة الرئيسية */
 function camFacing(r, side, len, perp) {
-  const p = place(r, side, len / 2, Math.max(1.2, perp * 0.62));
-  const t = place(r, side, len / 2, 0.45);
+  const p = place(r, side, len * 0.24, Math.min(perp - 0.9, 2.2));
+  const t = place(r, side, len * 0.74, 0.4);
   return camFrom(p.x, p.z, t.x, t.z);
 }
 /* كاميرا من ركن لركن متقابل */
