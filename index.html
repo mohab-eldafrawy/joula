@@ -739,6 +739,11 @@ function wallGroup(wl, openings) {
       const fr = new THREE.Mesh(new THREE.BoxGeometry(op.to - op.from, 0.06, TH + 0.02), MAT.frame);
       fr.position.set((op.from + op.to) / 2, op.sill + 0.03, 0); g.add(fr);
       const fr2 = fr.clone(); fr2.position.y = op.head - 0.03; g.add(fr2);
+      // سما خارج الشباك — بيدي إحساس نهار قوي
+      const skyMat = new THREE.MeshBasicMaterial({ color: 0xf2f8ff });
+      const skyP = new THREE.Mesh(new THREE.PlaneGeometry(op.to - op.from + 0.9, op.head - op.sill + 0.9), skyMat);
+      skyP.position.set((op.from + op.to) / 2, (op.sill + op.head) / 2, 0.26); g.add(skyP);
+      const skyP2 = skyP.clone(); skyP2.position.z = -0.26; skyP2.rotation.y = Math.PI; g.add(skyP2);
     }
     // باب
     if (op.kind === 'door') {
@@ -900,7 +905,7 @@ function buildWorld() {
 
   // شمس
   if (!sun) {
-    sun = new THREE.DirectionalLight(0xfff4e2, 3.1);
+    sun = new THREE.DirectionalLight(0xfff4e2, 3.6);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     sun.shadow.bias = -0.0004;
@@ -913,7 +918,7 @@ function buildWorld() {
     scene.add(fill);
   }
   const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
-  sun.position.set(cx + 7, 11, cz + 6);
+  sun.position.set(cx + 6, 9, cz + 5);
   sun.target.position.set(cx, 0, cz);
   sun.target.updateMatrixWorld();
   const sc = sun.shadow.camera;
@@ -1345,7 +1350,7 @@ function furnishRoom(r, scene, ceilG) {
   bowl.position.y = -0.12; lampG.add(bowl);
   lampG.position.set(cx, H - 0.06, cz);
   (ceilG || scene).add(lampG);
-  const pl = new THREE.PointLight(0xffeccd, 7, Math.max(r.w, r.d) * 2.4, 2);
+  const pl = new THREE.PointLight(0xffeccd, 3.2, Math.max(r.w, r.d) * 2.4, 2);
   pl.position.set(cx, H - 0.45, cz);
   scene.add(pl);
 }
@@ -1594,7 +1599,7 @@ document.getElementById('close').addEventListener('click', () => {
 
 /* أدوات فحص سريعة (مش ظاهرة للمستخدم) */
 window.__J = {
-  build: 'v22',
+  build: 'v23',
   rooms: () => plan.rooms.map(r => ({ type: r.type, cam: r.__cam, w: r.w, d: r.d })),
   jump: (x, z, y) => { camPos.set(x, 1.62, z); yaw = y || 0; pitch = -0.06; tourPts = null; updateRoomLabel(); },
   info: () => ({ x: camPos.x, z: camPos.z, yaw, room: document.getElementById('roomName').textContent, rec: recording, tour: !!tourPts })
