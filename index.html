@@ -661,7 +661,7 @@ function plasterTexture(base) {
 
 const MAT = {};
 function initMaterials() {
-  MAT.wall = new THREE.MeshStandardMaterial({ map: plasterTexture('#efe9dd'), roughness: .95, metalness: 0 });
+  MAT.wall = new THREE.MeshStandardMaterial({ color: 0xefe9dd, roughness: .95, metalness: 0 });
   MAT.wallOut = new THREE.MeshStandardMaterial({ color: 0xe6e0d4, roughness: .95 });
   MAT.wood = new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: .55, metalness: .02 });
   MAT.tile = new THREE.MeshStandardMaterial({ map: tileTexture('#cdd3d1'), roughness: .35, metalness: .02 });
