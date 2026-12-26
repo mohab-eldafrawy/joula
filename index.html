@@ -149,9 +149,9 @@ footer b{color:var(--brand)}
 (function () {
   const $ = id => document.getElementById(id);
   const STYLES = {
-    oak:    { floor: 0xc2a37a, wall: 0xf1ece2, accent: 0x8d6e4a, ceil: 0xf7f5f0 },
-    grey:   { floor: 0x9fa6a7, wall: 0xe9edee, accent: 0x6f7b7f, ceil: 0xf4f6f6 },
-    marble: { floor: 0xd6d2c6, wall: 0xf4f2ea, accent: 0xb9a88a, ceil: 0xfaf9f5 }
+    oak:    { floor: 0xb08e63, wall: 0xe6dfd2, accent: 0x8d6e4a, ceil: 0xf2efe8 },
+    grey:   { floor: 0x8d9496, wall: 0xdfe4e4, accent: 0x6f7b7f, ceil: 0xeef1f1 },
+    marble: { floor: 0xc4c0b4, wall: 0xece9e0, accent: 0xb9a88a, ceil: 0xf6f4ee }
   };
   const WALL_H = 2.8, TH = 0.12, DOOR = 0.95;
 
@@ -218,6 +218,8 @@ footer b{color:var(--brand)}
     if (!renderer) {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.85;
     }
     renderer.setSize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight, false);
 
@@ -231,13 +233,10 @@ footer b{color:var(--brand)}
     camera.rotation.order = 'YXZ';
 
     // إضاءة
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xcfd8d3, 1.05));
-    const dir = new THREE.DirectionalLight(0xffffff, 0.55);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c4bf, 0.45));
+    const dir = new THREE.DirectionalLight(0xffffff, 0.25);
     dir.position.set(totalW * 0.3, 12, totalD * 0.8);
     scene.add(dir);
-    const dir2 = new THREE.DirectionalLight(0xffffff, 0.35);
-    dir2.position.set(totalW * 0.8, 10, -6);
-    scene.add(dir2);
 
     const matWall = new THREE.MeshStandardMaterial({ color: st.wall, roughness: .95 });
     const matFloorBase = new THREE.MeshStandardMaterial({ color: st.floor, roughness: .8 });
@@ -287,7 +286,7 @@ footer b{color:var(--brand)}
       );
       lamp.position.set(r.x + r.w / 2, WALL_H - 0.05, r.z + r.d / 2);
       scene.add(lamp);
-      const pl = new THREE.PointLight(0xfff1d8, 0.55, Math.max(r.w, r.d) * 1.6, 2);
+      const pl = new THREE.PointLight(0xfff1d8, 0.32, Math.max(r.w, r.d) * 1.1, 2);
       pl.position.set(r.x + r.w / 2, WALL_H - 0.25, r.z + r.d / 2);
       scene.add(pl);
     });
