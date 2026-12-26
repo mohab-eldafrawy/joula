@@ -149,9 +149,9 @@ footer b{color:var(--brand)}
 (function () {
   const $ = id => document.getElementById(id);
   const STYLES = {
-    oak:    { floor: 0xd8c2a1, wall: 0xf6f3ed, accent: 0x8d6e4a, ceil: 0xfbfaf7 },
-    grey:   { floor: 0xb7bbbc, wall: 0xeef1f1, accent: 0x6f7b7f, ceil: 0xf7f8f8 },
-    marble: { floor: 0xe9e7e0, wall: 0xfbfaf6, accent: 0xb9a88a, ceil: 0xffffff }
+    oak:    { floor: 0xc2a37a, wall: 0xf1ece2, accent: 0x8d6e4a, ceil: 0xf7f5f0 },
+    grey:   { floor: 0x9fa6a7, wall: 0xe9edee, accent: 0x6f7b7f, ceil: 0xf4f6f6 },
+    marble: { floor: 0xd6d2c6, wall: 0xf4f2ea, accent: 0xb9a88a, ceil: 0xfaf9f5 }
   };
   const WALL_H = 2.8, TH = 0.12, DOOR = 0.95;
 
@@ -271,6 +271,25 @@ footer b{color:var(--brand)}
       }
       wallZ(r.z, r.z + r.d, r.x, null, matWall);
       wallZ(r.z, r.z + r.d, r.x + r.w, null, matWall);
+    });
+
+    // سقف ولمبات
+    rooms.concat([corridor]).forEach(r => {
+      const ceil = new THREE.Mesh(
+        new THREE.BoxGeometry(r.w - 0.04, 0.08, r.d - 0.04),
+        new THREE.MeshStandardMaterial({ color: st.ceil, roughness: 1 })
+      );
+      ceil.position.set(r.x + r.w / 2, WALL_H + 0.02, r.z + r.d / 2);
+      scene.add(ceil);
+      const lamp = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.22, 0.22, 0.06, 16),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff3d6, emissiveIntensity: 1 })
+      );
+      lamp.position.set(r.x + r.w / 2, WALL_H - 0.05, r.z + r.d / 2);
+      scene.add(lamp);
+      const pl = new THREE.PointLight(0xfff1d8, 0.55, Math.max(r.w, r.d) * 1.6, 2);
+      pl.position.set(r.x + r.w / 2, WALL_H - 0.25, r.z + r.d / 2);
+      scene.add(pl);
     });
 
     // أثاث
