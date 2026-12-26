@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>جولة — امشي في الشقة قبل ما تشوفها</title>
-<meta name="description" content="اختار التقسيم والمساحة والتشطيب، والتطبيق يبني شقة ثلاثية الأبعاد تتمشى فيها من موبايلك وتسجل منها فيديو. أداة مجانية لوكلاء العقارات.">
+<title>جولة — ارسم البلان وامشي فيه</title>
+<meta name="description" content="ارسم بلان الشقة بالمتر على شبكة، وحوّلها لجولة ثلاثية الأبعاد تتمشى فيها وتسجل منها فيديو. أداة مجانية لوكلاء العقارات.">
 <meta name="theme-color" content="#0d5c4a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d5c4a'/%3E%3Cpath d='M20 44V20h6v9h12v-9h6v24h-6v-9H26v9z' fill='%23c8a24a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,56 +18,62 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-text-size-adjust:100%}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
-header.top{position:sticky;top:0;z-index:20;background:rgba(244,242,238,.92);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line)}
-.top-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:11px;background:var(--brand);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:inset 0 0 0 1.5px rgba(200,162,74,.55)}
-.brand{font-weight:900;font-size:19px}
-.brand small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.2}
+body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px 40px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(244,242,238,.94);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:820px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--brand);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:inset 0 0 0 1.5px rgba(200,162,74,.55)}
+.brand{font-weight:900;font-size:18px}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.2}
 .top-spacer{flex:1}
 .top-badge{font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:5px 10px;white-space:nowrap}
 
-.hero{padding:22px 0 4px}
-.hero h1{font-size:26px;line-height:1.35;margin:0 0 10px;font-weight:900}
+.hero{padding:18px 0 2px}
+.hero h1{font-size:24px;line-height:1.35;margin:0 0 8px;font-weight:900}
 .hero h1 span{color:var(--brand)}
-.hero p{margin:0;color:var(--muted);font-size:15px}
+.hero p{margin:0;color:var(--muted);font-size:14.5px}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:16px 0}
-.card h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
-.card h2 .num{width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:12.5px;font-weight:900}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.f{display:flex;flex-direction:column;gap:5px}
-.f.full{grid-column:1/-1}
-label{font-size:12.5px;font-weight:700;color:var(--muted)}
-select,input[type=range]{font-family:inherit;font-size:15px;color:var(--ink);background:#fbfaf7;border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
-input[type=range]{padding:0;height:38px;background:transparent;border:none}
-.val{font-weight:900;color:var(--brand);font-size:15px}
-.btn-main{background:var(--brand);color:#fff;font-size:16px;padding:14px 20px;border:none;border-radius:14px;font-weight:800;cursor:pointer;font-family:inherit;width:100%;margin-top:14px;box-shadow:0 6px 18px rgba(13,92,74,.25)}
-.btn-ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand);font-size:14px;padding:11px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-family:inherit}
-.chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fbfaf7;color:var(--muted);border-radius:999px;padding:8px 12px;cursor:pointer}
-.chip.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
-.note{background:var(--gold-soft);border:1px solid #f0e2c2;border-radius:14px;padding:12px 14px;font-size:13px;color:#6d5619;line-height:1.7}
-footer{text-align:center;color:#93a09b;font-size:12.5px;padding:22px 16px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin:14px 0}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card h2 .num{width:22px;height:22px;border-radius:7px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:900}
+
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tb{font-family:inherit;font-size:12.5px;font-weight:700;background:#fbfaf7;border:1px solid var(--line);color:var(--muted);border-radius:11px;padding:8px 11px;cursor:pointer}
+.tb.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.tb.warn{color:#a33}
+.tb.warn.on{background:#a33;border-color:#a33;color:#fff}
+
+#planWrap{position:relative;background:#fbfaf7;border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none}
+#plan{display:block;width:100%;height:420px;touch-action:none}
+.hintbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--muted)}
+.hintbar b{color:var(--brand)}
+
+.roombar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.roombar select,.roombar input{font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fbfaf7}
+.roombar .area{font-size:12.5px;color:var(--muted);font-weight:700}
+
+.btn-main{background:var(--brand);color:#fff;font-size:16px;padding:14px 20px;border:none;border-radius:14px;font-weight:800;cursor:pointer;font-family:inherit;width:100%;margin-top:12px;box-shadow:0 6px 18px rgba(13,92,74,.25)}
+.btn-ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand);font-size:13.5px;padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-family:inherit}
+.note{background:var(--gold-soft);border:1px solid #f0e2c2;border-radius:14px;padding:11px 13px;font-size:12.5px;color:#6d5619;line-height:1.65}
+footer{text-align:center;color:#93a09b;font-size:12px;padding:18px 14px 6px}
 footer b{color:var(--brand)}
 
-/* ===== شاشة الجولة ===== */
+/* ===== 3D ===== */
 #stage{position:fixed;inset:0;z-index:50;background:#0b1a16;display:none}
 #stage.on{display:block}
 #c{display:block;width:100%;height:100%;touch-action:none}
-.hud{position:absolute;top:0;left:0;right:0;padding:12px 14px;display:flex;gap:8px;align-items:center;pointer-events:none}
+.hud{position:absolute;top:0;left:0;right:0;padding:10px 12px;display:flex;gap:7px;align-items:center;pointer-events:none}
 .hud > *{pointer-events:auto}
-#roomName{background:rgba(0,0,0,.45);color:#fff;font-size:13px;font-weight:800;padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+#roomName{background:rgba(0,0,0,.45);color:#fff;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
 .hud .sp{flex:1}
-.hud button{background:rgba(255,255,255,.92);border:none;color:var(--ink);font-family:inherit;font-weight:800;font-size:13px;padding:9px 13px;border-radius:999px;cursor:pointer}
-#pad{position:absolute;bottom:22px;right:18px;display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);gap:6px}
-#pad button{background:rgba(255,255,255,.9);border:none;border-radius:14px;font-size:20px;font-weight:900;color:var(--brand-dark);font-family:inherit;cursor:pointer}
+.hud button{background:rgba(255,255,255,.94);border:none;color:var(--ink);font-family:inherit;font-weight:800;font-size:12.5px;padding:8px 12px;border-radius:999px;cursor:pointer}
+#pad{position:absolute;bottom:20px;right:16px;display:grid;grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px 52px;gap:6px}
+#pad button{background:rgba(255,255,255,.9);border:none;border-radius:14px;font-size:19px;font-weight:900;color:var(--brand-dark);font-family:inherit;cursor:pointer}
 #pad .u{grid-area:1/2} #pad .l{grid-area:2/3} #pad .r{grid-area:2/1} #pad .d{grid-area:3/2}
-#hint{position:absolute;bottom:26px;left:18px;color:rgba(255,255,255,.8);font-size:12px;max-width:190px;line-height:1.6}
-#toast2{position:absolute;bottom:96px;right:50%;transform:translateX(50%);background:rgba(0,0,0,.7);color:#fff;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none}
+#hint{position:absolute;bottom:24px;left:16px;color:rgba(255,255,255,.85);font-size:11.5px;max-width:180px;line-height:1.6}
+#toast2{position:absolute;bottom:92px;right:50%;transform:translateX(50%);background:rgba(0,0,0,.72);color:#fff;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
 #toast2.on{opacity:1}
-#loading{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;background:#0b1a16}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;background:#0b1a16;font-size:14px}
 </style>
 </head>
 <body>
@@ -75,7 +81,7 @@ footer b{color:var(--brand)}
 <header class="top">
   <div class="top-in">
     <div class="logo">ج</div>
-    <div class="brand">جولة<small>امشي في الشقة قبل ما تشوفها</small></div>
+    <div class="brand">جولة<small>ارسم البلان… وامشي فيه</small></div>
     <div class="top-spacer"></div>
     <div class="top-badge">مجاني ١٠٠٪</div>
   </div>
@@ -83,37 +89,51 @@ footer b{color:var(--brand)}
 
 <div class="wrap">
   <section class="hero">
-    <h1>الشقة <span>تتمشى فيها</span> قبل ما تروح تشوفها.</h1>
-    <p>اختار التقسيم والمساحة والتشطيب، والتطبيق يبني شقة ثلاثية الأبعاد تفتحها من موبايلك، تتمشى فيها، وتسجّل منها فيديو تبعته للعميل.</p>
+    <h1>ارسم بلان الشقة <span>بالمتر</span>… وامشي جواها.</h1>
+    <p>حدّد الغرف والحيطان على شبكة بمقاسات حقيقية، وحط الأبواب والشبابيك، والتطبيق يبني الشقة ثلاثية الأبعاد بإضاءة نهار حقيقية وتتمشى فيها وتسجل منها فيديو.</p>
   </section>
 
   <div class="card">
-    <h2><span class="num">١</span> مواصفات الشقة</h2>
-    <div class="grid">
-      <div class="f">
-        <label>التقسيم</label>
-        <select id="layout">
-          <option value="2">غرفتين + صالة</option>
-          <option value="3">٣ غرف + صالة</option>
-        </select>
-      </div>
-      <div class="f">
-        <label>المساحة: <span class="val" id="areaVal">١٢٠</span> م²</label>
-        <input id="area" type="range" min="70" max="220" step="5" value="120">
-      </div>
-      <div class="f full">
-        <label>التشطيب</label>
-        <div class="chips" id="styles">
-          <button type="button" class="chip on" data-k="oak">باركيه فاتح</button>
-          <button type="button" class="chip" data-k="grey">سيراميك رمادي</button>
-          <button type="button" class="chip" data-k="marble">رخام فاتح</button>
-        </div>
-      </div>
+    <h2><span class="num">١</span> البلان</h2>
+    <div class="toolbar" id="tools">
+      <button type="button" class="tb on" data-tool="room">غرفة</button>
+      <button type="button" class="tb" data-tool="door">باب</button>
+      <button type="button" class="tb" data-tool="window">شباك</button>
+      <button type="button" class="tb warn" data-tool="erase">حذف</button>
     </div>
-    <button type="button" class="btn-main" id="start">ابدأ الجولة</button>
-    <div class="note" style="margin-top:12px">
-      <b>بصراحة:</b> دي جولة تقريبية مبنية على المقاسات اللي إنت تختارها، مش بلان هندسي للمشروع —
-      بتفيد إن العميل يتخيل المساحات والتقسيم قبل المعاينة، مش إنها تغني عن البلان الرسمي.
+    <div id="planWrap"><canvas id="plan"></canvas></div>
+    <div class="hintbar">
+      <span>اسحب على الشبكة لرسم غرفة · المربع الصغير بيعدّل المقاس</span>
+      <span>المساحة: <b id="totalArea">٠</b> م²</span>
+    </div>
+
+    <div class="roombar">
+      <select id="roomType">
+        <option value="living">صالة</option>
+        <option value="bedroom">غرفة نوم</option>
+        <option value="kitchen">مطبخ</option>
+        <option value="bath">حمام</option>
+        <option value="hall">ممر</option>
+        <option value="balcony">بلكونة</option>
+      </select>
+      <span class="area" id="selInfo">اختار غرفة من الرسمة</span>
+      <span style="flex:1"></span>
+      <button type="button" class="tb" id="tpl2">قالب غرفتين</button>
+      <button type="button" class="tb" id="tpl3">قالب ٣ غرف</button>
+      <button type="button" class="tb" id="tplStudio">قالب استوديو</button>
+    </div>
+
+    <div class="toolbar" style="margin-top:10px">
+      <button type="button" class="tb" id="addRoom">+ غرفة</button>
+      <button type="button" class="tb" id="delRoom">حذف الغرفة</button>
+      <button type="button" class="tb" id="clearAll">مسح الكل</button>
+    </div>
+
+    <button type="button" class="btn-main" id="start">اعمل الجولة 3D</button>
+    <div class="note" style="margin-top:10px">
+      <b>إزاي بتشتغل:</b> بترسم الغرف بمقاساتها الحقيقية بالمتر، والتطبيق يطلع الحيطان من حدود الغرف،
+      وبيحط باب تلقائي بين كل غرفتين متلاصقتين وشباك في كل حيطة خارجية — وتقدر تعدّلهم بإيدك.
+      الجولة تقريبية للعرض، مش بلان هندسي معتمد.
     </div>
   </div>
 
@@ -124,11 +144,12 @@ footer b{color:var(--brand)}
   <canvas id="c"></canvas>
   <div id="loading">بجهز الشقة…</div>
   <div class="hud">
-    <span id="roomName">الممر</span>
+    <span id="roomName">—</span>
     <span class="sp"></span>
     <button type="button" id="tour">جولة تلقائية</button>
     <button type="button" id="rec">سجّل فيديو</button>
-    <button type="button" id="close">إغلاق</button>
+    <button type="button" id="doll">منظر علوي</button>
+    <button type="button" id="close">رجوع</button>
   </div>
   <div id="pad">
     <button class="u" data-m="f">▲</button>
@@ -136,482 +157,1024 @@ footer b{color:var(--brand)}
     <button class="r" data-m="r">▶</button>
     <button class="d" data-m="b">▼</button>
   </div>
-  <div id="hint">اسحب بإصبعك لبُص، واستخدم الأسهم للمشي.</div>
+  <div id="hint">اسحب بإصبعك لبُص، والأسهم للمشي.</div>
   <div id="toast2"></div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js';
+
 /* ============================================================
-   جولة — مولد جولة 3D للشقة (three.js r128)
-   كل حاجة بتتبني في المتصفح. مفيش سيرفر ولا API.
+   جولة 2 — بلان 2D بمقاسات حقيقية ← شقة 3D بجولة
    ============================================================ */
-(function () {
-  const $ = id => document.getElementById(id);
-  const STYLES = {
-    oak:    { floor: 0xb08e63, wall: 0xe6dfd2, accent: 0x8d6e4a, ceil: 0xf2efe8 },
-    grey:   { floor: 0x8d9496, wall: 0xdfe4e4, accent: 0x6f7b7f, ceil: 0xeef1f1 },
-    marble: { floor: 0xc4c0b4, wall: 0xece9e0, accent: 0xb9a88a, ceil: 0xf6f4ee }
-  };
-  const WALL_H = 2.8, TH = 0.12, DOOR = 0.95;
 
-  let renderer, scene, camera, raf = null;
-  let wallBoxes = [];       // تصادم
-  let rooms = [];           // {name,x,z,w,d}
-  let corridor = null;
-  let yaw = Math.PI / 2, pitch = 0;
-  let pos = new THREE.Vector3();
-  let keys = {};
-  let tourState = null;
-  let recorder = null, chunks = [], recording = false;
-  let built = false;
+const ROOM_TYPES = {
+  living:  { label: 'صالة',       color: '#e6d8bf' },
+  bedroom: { label: 'غرفة نوم',   color: '#dfe3d8' },
+  kitchen: { label: 'مطبخ',       color: '#dde4e6' },
+  bath:    { label: 'حمام',       color: '#d6e0e2' },
+  hall:    { label: 'ممر',        color: '#e9e5dc' },
+  balcony: { label: 'بلكونة',     color: '#dce6dc' }
+};
 
-  /* ---------- تخطيط الشقة ---------- */
-  function layoutRooms(type) {
-    let list, corr;
-    if (type === '3') {
-      corr = { name: 'الممر', x: 0, z: 4.6, w: 12.2, d: 1.4 };
-      list = [
-        { name: 'الصالة', x: 0, z: 6.0, w: 5.6, d: 4.4 },
-        { name: 'المطبخ', x: 5.6, z: 6.0, w: 3.0, d: 4.4 },
-        { name: 'حمام', x: 8.6, z: 6.0, w: 1.8, d: 4.4 },
-        { name: 'مخزن', x: 10.4, z: 6.0, w: 1.8, d: 4.4 },
-        { name: 'غرفة نوم ١', x: 0, z: 0, w: 4.2, d: 4.6 },
-        { name: 'غرفة نوم ٢', x: 4.2, z: 0, w: 3.2, d: 4.6 },
-        { name: 'غرفة نوم ٣', x: 7.4, z: 0, w: 3.0, d: 4.6 },
-        { name: 'حمام ٢', x: 10.4, z: 0, w: 1.8, d: 4.6 }
-      ];
+const plan = { rooms: [], doors: [], windows: [] };
+let nextId = 1;
+
+function addRoom(x, z, w, d, type) {
+  const r = { id: nextId++, x, z, w, d, type: type || 'living' };
+  plan.rooms.push(r);
+  return r;
+}
+
+/* ---------- قوالب ---------- */
+function template(kind) {
+  plan.rooms = []; plan.doors = []; plan.windows = []; nextId = 1;
+  if (kind === 'studio') {
+    addRoom(0, 0, 5.2, 4.6, 'living');
+    addRoom(5.2, 0, 2.6, 3.0, 'kitchen');
+    addRoom(5.2, 3.0, 2.6, 1.6, 'bath');
+  } else if (kind === '3') {
+    addRoom(0, 0, 6.4, 4.2, 'living');
+    addRoom(6.4, 0, 3.4, 3.0, 'kitchen');
+    addRoom(9.8, 0, 2.0, 3.0, 'bath');
+    addRoom(6.4, 3.0, 2.6, 3.4, 'hall');
+    addRoom(0, 4.2, 3.4, 3.6, 'bedroom');
+    addRoom(3.4, 4.2, 3.0, 3.6, 'bedroom');
+    addRoom(9.0, 4.2, 2.8, 3.6, 'bedroom');
+    addRoom(6.4, 6.4, 2.6, 1.4, 'bath');
+  } else {
+    addRoom(0, 0, 5.4, 4.2, 'living');
+    addRoom(5.4, 0, 3.2, 3.0, 'kitchen');
+    addRoom(8.6, 0, 2.0, 3.0, 'bath');
+    addRoom(5.4, 3.0, 2.6, 3.4, 'hall');
+    addRoom(0, 4.2, 3.6, 3.4, 'bedroom');
+    addRoom(3.6, 4.2, 4.4, 3.4, 'bedroom');
+    addRoom(8.0, 3.0, 2.6, 4.6, 'bath');
+  }
+  selected = plan.rooms[0].id;
+  fitView();
+  draw();
+  updateTotals();
+}
+
+/* ============================================================
+   استخراج الحيطان من الغرف
+   ============================================================ */
+function roomAt(x, z, skipId) {
+  for (const r of plan.rooms) {
+    if (skipId && r.id === skipId) continue;
+    if (x > r.x + 0.001 && x < r.x + r.w - 0.001 && z > r.z + 0.001 && z < r.z + r.d - 0.001) return r;
+  }
+  return null;
+}
+
+function deriveWalls() {
+  const EPS = 0.02;
+  // نجمع كل الحدود: رأسية (x ثابت) وأفقية (z ثابت)
+  const vLines = new Map(); // x -> [[z0,z1], ...]
+  const hLines = new Map(); // z -> [[x0,x1], ...]
+  plan.rooms.forEach(r => {
+    [[r.x, r.z, r.z + r.d], [r.x + r.w, r.z, r.z + r.d]].forEach(([x, a, b]) => {
+      const k = x.toFixed(2);
+      if (!vLines.has(k)) vLines.set(k, []);
+      vLines.get(k).push([a, b]);
+    });
+    [[r.z, r.x, r.x + r.w], [r.z + r.d, r.x, r.x + r.w]].forEach(([z, a, b]) => {
+      const k = z.toFixed(2);
+      if (!hLines.has(k)) hLines.set(k, []);
+      hLines.get(k).push([a, b]);
+    });
+  });
+
+  function merge(intervals) {
+    const sorted = intervals.slice().sort((p, q) => p[0] - q[0]);
+    const out = [];
+    for (const iv of sorted) {
+      const last = out[out.length - 1];
+      if (last && iv[0] <= last[1] + EPS) last[1] = Math.max(last[1], iv[1]);
+      else out.push([iv[0], iv[1]]);
+    }
+    return out;
+  }
+
+  const walls = [];
+  vLines.forEach((ivs, k) => {
+    const x = parseFloat(k);
+    merge(ivs).forEach(([z0, z1]) => {
+      if (z1 - z0 < 0.2) return;
+      const zm = (z0 + z1) / 2;
+      const a = roomAt(x - 0.12, zm, null);
+      const b = roomAt(x + 0.12, zm, null);
+      if (!a && !b) return;
+      walls.push({ orient: 'v', c: x, s: z0, e: z1, a: a ? a.id : null, b: b ? b.id : null });
+    });
+  });
+  hLines.forEach((ivs, k) => {
+    const z = parseFloat(k);
+    merge(ivs).forEach(([x0, x1]) => {
+      if (x1 - x0 < 0.2) return;
+      const xm = (x0 + x1) / 2;
+      const a = roomAt(xm, z - 0.12, null);
+      const b = roomAt(xm, z + 0.12, null);
+      if (!a && !b) return;
+      walls.push({ orient: 'h', c: z, s: x0, e: x1, a: a ? a.id : null, b: b ? b.id : null });
+    });
+  });
+  return walls;
+}
+
+/* ============================================================
+   محرر البلان
+   ============================================================ */
+const planCanvas = document.getElementById('plan');
+const pctx = planCanvas.getContext('2d');
+let view = { scale: 40, ox: 0, oy: 0 };   // px per meter + origin in px
+let tool = 'room';
+let selected = null;
+let dragState = null;
+let wallsCache = [];
+
+function resizePlan() {
+  const rect = planCanvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  planCanvas.width = Math.round(rect.width * dpr);
+  planCanvas.height = Math.round(rect.height * dpr);
+  pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+
+function fitView() {
+  if (!plan.rooms.length) { view = { scale: 40, ox: 30, oy: 30 }; return; }
+  const minX = Math.min(...plan.rooms.map(r => r.x));
+  const minZ = Math.min(...plan.rooms.map(r => r.z));
+  const maxX = Math.max(...plan.rooms.map(r => r.x + r.w));
+  const maxZ = Math.max(...plan.rooms.map(r => r.z + r.d));
+  const rect = planCanvas.getBoundingClientRect();
+  const pad = 24;
+  const sx = (rect.width - pad * 2) / Math.max(1, maxX - minX);
+  const sz = (rect.height - pad * 2) / Math.max(1, maxZ - minZ);
+  const s = Math.min(sx, sz, 90);
+  view.scale = s;
+  view.ox = pad + (rect.width - pad * 2 - (maxX - minX) * s) / 2 - minX * s;
+  view.oy = pad + (rect.height - pad * 2 - (maxZ - minZ) * s) / 2 - minZ * s;
+}
+
+const toScreen = (x, z) => [x * view.scale + view.ox, z * view.scale + view.oy];
+const toWorld = (px, py) => [(px - view.ox) / view.scale, (py - view.oy) / view.scale];
+const snap = v => Math.round(v * 4) / 4;
+
+function draw() {
+  const rect = planCanvas.getBoundingClientRect();
+  const W = rect.width, H = rect.height;
+  pctx.clearRect(0, 0, W, H);
+  pctx.fillStyle = '#fbfaf7';
+  pctx.fillRect(0, 0, W, H);
+
+  // شبكة متر
+  const step = view.scale;
+  pctx.strokeStyle = '#eae5da';
+  pctx.lineWidth = 1;
+  const x0 = view.ox % step, y0 = view.oy % step;
+  for (let x = x0; x < W; x += step) { pctx.beginPath(); pctx.moveTo(x, 0); pctx.lineTo(x, H); pctx.stroke(); }
+  for (let y = y0; y < H; y += step) { pctx.beginPath(); pctx.moveTo(0, y); pctx.lineTo(W, y); pctx.stroke(); }
+
+  // الغرف
+  plan.rooms.forEach(r => {
+    const [sx, sy] = toScreen(r.x, r.z);
+    const w = r.w * view.scale, h = r.d * view.scale;
+    const t = ROOM_TYPES[r.type] || ROOM_TYPES.living;
+    pctx.fillStyle = t.color;
+    pctx.fillRect(sx, sy, w, h);
+    pctx.strokeStyle = '#9aa8a3';
+    pctx.lineWidth = 1;
+    pctx.strokeRect(sx, sy, w, h);
+    // الاسم + المساحة
+    pctx.fillStyle = '#43514c';
+    pctx.font = '700 12px Cairo, sans-serif';
+    pctx.textAlign = 'center';
+    pctx.fillText(t.label, sx + w / 2, sy + h / 2 - 2);
+    pctx.font = '600 10.5px Cairo, sans-serif';
+    pctx.fillStyle = '#6f7d78';
+    pctx.fillText((r.w * r.d).toFixed(1) + ' م²', sx + w / 2, sy + h / 2 + 12);
+    pctx.textAlign = 'right';
+  });
+
+  // الحيطان
+  wallsCache = deriveWalls();
+  pctx.lineCap = 'round';
+  wallsCache.forEach(wl => {
+    pctx.strokeStyle = wl.a && wl.b ? '#4a5a55' : '#2f3d39';
+    pctx.lineWidth = wl.a && wl.b ? 5 : 7;
+    const p = wl.orient === 'v'
+      ? [toScreen(wl.c, wl.s), toScreen(wl.c, wl.e)]
+      : [toScreen(wl.s, wl.c), toScreen(wl.e, wl.c)];
+    pctx.beginPath(); pctx.moveTo(p[0][0], p[0][1]); pctx.lineTo(p[1][0], p[1][1]); pctx.stroke();
+  });
+
+  // الأبواب
+  plan.doors.forEach(d => {
+    const p = d.orient === 'v' ? toScreen(d.c, d.pos) : toScreen(d.pos, d.c);
+    pctx.fillStyle = '#b9902f';
+    pctx.beginPath(); pctx.arc(p[0], p[1], 6, 0, Math.PI * 2); pctx.fill();
+  });
+  // الشبابيك
+  plan.windows.forEach(d => {
+    const p = d.orient === 'v' ? toScreen(d.c, d.pos) : toScreen(d.pos, d.c);
+    pctx.fillStyle = '#2f7fa8';
+    pctx.fillRect(p[0] - 6, p[1] - 6, 12, 12);
+  });
+
+  // التحديد + مقابض
+  const sel = plan.rooms.find(r => r.id === selected);
+  if (sel) {
+    const [sx, sy] = toScreen(sel.x, sel.z);
+    pctx.strokeStyle = '#0d5c4a';
+    pctx.lineWidth = 2.5;
+    pctx.setLineDash([6, 4]);
+    pctx.strokeRect(sx, sy, sel.w * view.scale, sel.d * view.scale);
+    pctx.setLineDash([]);
+    [[sel.x, sel.z], [sel.x + sel.w, sel.z], [sel.x, sel.z + sel.d], [sel.x + sel.w, sel.z + sel.d]].forEach(c => {
+      const [hx, hy] = toScreen(c[0], c[1]);
+      pctx.fillStyle = '#fff'; pctx.strokeStyle = '#0d5c4a'; pctx.lineWidth = 2;
+      pctx.beginPath(); pctx.arc(hx, hy, 6, 0, Math.PI * 2); pctx.fill(); pctx.stroke();
+    });
+  }
+}
+
+function updateTotals() {
+  const total = plan.rooms.reduce((s, r) => s + r.w * r.d, 0);
+  document.getElementById('totalArea').textContent = total.toFixed(1);
+  const sel = plan.rooms.find(r => r.id === selected);
+  document.getElementById('selInfo').textContent = sel
+    ? (ROOM_TYPES[sel.type].label + ' — ' + sel.w.toFixed(2) + ' × ' + sel.d.toFixed(2) + ' م = ' + (sel.w * sel.d).toFixed(1) + ' م²')
+    : 'اختار غرفة من الرسمة';
+  if (sel) document.getElementById('roomType').value = sel.type;
+}
+
+/* ---------- تفاعل ---------- */
+function hitRoom(wx, wz) {
+  for (let i = plan.rooms.length - 1; i >= 0; i--) {
+    const r = plan.rooms[i];
+    if (wx >= r.x && wx <= r.x + r.w && wz >= r.z && wz <= r.z + r.d) return r;
+  }
+  return null;
+}
+
+function hitHandle(sel, wx, wz) {
+  const tol = 12 / view.scale;
+  const cs = [[sel.x, sel.z], [sel.x + sel.w, sel.z], [sel.x, sel.z + sel.d], [sel.x + sel.w, sel.z + sel.d]];
+  for (let i = 0; i < 4; i++) {
+    if (Math.abs(wx - cs[i][0]) < tol && Math.abs(wz - cs[i][1]) < tol) return i;
+  }
+  return -1;
+}
+
+function nearestWall(wx, wz) {
+  let best = null, bestD = 0.6;
+  wallsCache.forEach(wl => {
+    if (wl.orient === 'v') {
+      const d = Math.abs(wx - wl.c);
+      if (d < bestD && wz > wl.s - 0.3 && wz < wl.e + 0.3) { bestD = d; best = { wl, pos: Math.min(wl.e - 0.5, Math.max(wl.s + 0.5, wz)) }; }
     } else {
-      corr = { name: 'الممر', x: 0, z: 4.6, w: 9.8, d: 1.4 };
-      list = [
-        { name: 'الصالة', x: 0, z: 6.0, w: 5.2, d: 4.4 },
-        { name: 'المطبخ', x: 5.2, z: 6.0, w: 2.8, d: 4.4 },
-        { name: 'حمام', x: 8.0, z: 6.0, w: 1.8, d: 4.4 },
-        { name: 'غرفة نوم ١', x: 0, z: 0, w: 4.4, d: 4.6 },
-        { name: 'غرفة نوم ٢', x: 4.4, z: 0, w: 3.6, d: 4.6 },
-        { name: 'مخزن', x: 8.0, z: 0, w: 1.8, d: 4.6 }
-      ];
+      const d = Math.abs(wz - wl.c);
+      if (d < bestD && wx > wl.s - 0.3 && wx < wl.e + 0.3) { bestD = d; best = { wl, pos: Math.min(wl.e - 0.5, Math.max(wl.s + 0.5, wx)) }; }
     }
-    return { rooms: list, corr };
+  });
+  return best;
+}
+
+function pointerPos(e) {
+  const rect = planCanvas.getBoundingClientRect();
+  return toWorld(e.clientX - rect.left, e.clientY - rect.top);
+}
+
+planCanvas.addEventListener('pointerdown', e => {
+  planCanvas.setPointerCapture(e.pointerId);
+  const [wx, wz] = pointerPos(e);
+
+  if (tool === 'room') {
+    const sel = plan.rooms.find(r => r.id === selected);
+    const h = sel ? hitHandle(sel, wx, wz) : -1;
+    if (h >= 0) { dragState = { mode: 'resize', id: sel.id, handle: h, start: sel }; return; }
+    const hit = hitRoom(wx, wz);
+    if (hit) { selected = hit.id; dragState = { mode: 'move', id: hit.id, from: { x: wx, z: wz }, orig: { x: hit.x, z: hit.z } }; draw(); updateTotals(); return; }
+    dragState = { mode: 'new', ax: snap(wx), az: snap(wz), bx: snap(wx), bz: snap(wz) };
+    return;
   }
 
-  function scaleTo(rooms, corr, targetArea) {
-    const base = rooms.concat([corr]).reduce((s, r) => s + r.w * r.d, 0);
-    const k = Math.sqrt(targetArea / base);
-    const all = rooms.concat([corr]);
-    all.forEach(r => { r.x *= k; r.z *= k; r.w *= k; r.d *= k; });
-    return { rooms, corr, k };
+  if (tool === 'door' || tool === 'window') {
+    const near = nearestWall(wx, wz);
+    if (!near) return;
+    const arr = tool === 'door' ? plan.doors : plan.windows;
+    arr.push({ orient: near.wl.orient, c: near.wl.c, pos: near.pos });
+    draw();
+    return;
   }
 
-  /* ---------- بناء المشهد ---------- */
-  function build(type, area, styleKey) {
-    if (raf) cancelAnimationFrame(raf);
-    raf = null;
-    wallBoxes = [];
-    const st = STYLES[styleKey] || STYLES.oak;
-    const lay = layoutRooms(type);
-    const scaled = scaleTo(lay.rooms, lay.corr, area);
-    rooms = scaled.rooms;
-    corridor = scaled.corr;
-
-    const canvas = $('c');
-    if (!renderer) {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.0;
+  if (tool === 'erase') {
+    const hit = hitRoom(wx, wz);
+    if (hit) {
+      plan.rooms = plan.rooms.filter(r => r.id !== hit.id);
+      if (selected === hit.id) selected = null;
+      draw(); updateTotals();
+      return;
     }
-    renderer.setSize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight, false);
-
-    scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xdfe7e4);
-
-    const totalW = Math.max(...rooms.concat([corridor]).map(r => r.x + r.w));
-    const totalD = Math.max(...rooms.concat([corridor]).map(r => r.z + r.d));
-
-    camera = new THREE.PerspectiveCamera(72, canvas.clientWidth / canvas.clientHeight, 0.1, 200);
-    camera.rotation.order = 'YXZ';
-
-    // إضاءة
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c4bf, 0.55));
-    const dir = new THREE.DirectionalLight(0xffffff, 0.25);
-    dir.position.set(totalW * 0.3, 12, totalD * 0.8);
-    scene.add(dir);
-
-    const matWall = new THREE.MeshStandardMaterial({ color: st.wall, roughness: .95 });
-    const matFloorBase = new THREE.MeshStandardMaterial({ color: st.floor, roughness: .8 });
-
-    // أرضية الشقة
-    const floor = new THREE.Mesh(new THREE.BoxGeometry(totalW, 0.12, totalD), matFloorBase);
-    floor.position.set(totalW / 2, -0.06, totalD / 2);
-    scene.add(floor);
-
-    // أرضيات الغرف بألوان مختلفة قليلاً
-    rooms.concat([corridor]).forEach(r => {
-      const m = new THREE.Mesh(
-        new THREE.BoxGeometry(r.w - 0.06, 0.04, r.d - 0.06),
-        new THREE.MeshStandardMaterial({ color: r.name === 'حمام' || r.name === 'حمام ٢' ? 0xdfe3e2 : st.floor, roughness: .75 })
-      );
-      m.position.set(r.x + r.w / 2, 0.02, r.z + r.d / 2);
-      scene.add(m);
+    // حذف باب/شباك قريب
+    const near = 0.45;
+    plan.doors = plan.doors.filter(d => {
+      const px = d.orient === 'v' ? d.c : d.pos, pz = d.orient === 'v' ? d.pos : d.c;
+      return Math.hypot(px - wx, pz - wz) > near;
     });
+    plan.windows = plan.windows.filter(d => {
+      const px = d.orient === 'v' ? d.c : d.pos, pz = d.orient === 'v' ? d.pos : d.c;
+      return Math.hypot(px - wx, pz - wz) > near;
+    });
+    draw();
+  }
+});
 
-    // أسقف خفيفة (شفافة من فوق عشان الإضاءة)
-    const matCeil = new THREE.MeshStandardMaterial({ color: st.ceil, roughness: 1, transparent: true, opacity: .96 });
+planCanvas.addEventListener('pointermove', e => {
+  if (!dragState) return;
+  const [wx, wz] = pointerPos(e);
+  if (dragState.mode === 'new') {
+    dragState.bx = snap(wx); dragState.bz = snap(wz);
+    draw();
+    const [sx, sy] = toScreen(Math.min(dragState.ax, dragState.bx), Math.min(dragState.az, dragState.bz));
+    const w = Math.abs(dragState.bx - dragState.ax) * view.scale;
+    const h = Math.abs(dragState.bz - dragState.az) * view.scale;
+    pctx.strokeStyle = '#0d5c4a'; pctx.lineWidth = 2; pctx.setLineDash([5, 4]);
+    pctx.strokeRect(sx, sy, w, h); pctx.setLineDash([]);
+    return;
+  }
+  if (dragState.mode === 'move') {
+    const r = plan.rooms.find(x => x.id === dragState.id);
+    if (!r) return;
+    r.x = snap(dragState.orig.x + (wx - dragState.from.x));
+    r.z = snap(dragState.orig.z + (wz - dragState.from.z));
+    draw(); updateTotals();
+    return;
+  }
+  if (dragState.mode === 'resize') {
+    const r = plan.rooms.find(x => x.id === dragState.id);
+    if (!r) return;
+    const s = dragState.start;
+    const nx = snap(wx), nz = snap(wz);
+    if (dragState.handle === 0) { const x1 = s.x + s.w, z1 = s.z + s.d; r.x = Math.min(nx, x1 - 0.5); r.z = Math.min(nz, z1 - 0.5); r.w = x1 - r.x; r.d = z1 - r.z; }
+    if (dragState.handle === 1) { const z1 = s.z + s.d; r.z = Math.min(nz, z1 - 0.5); r.d = z1 - r.z; r.w = Math.max(0.5, nx - s.x); }
+    if (dragState.handle === 2) { const x1 = s.x + s.w; r.x = Math.min(nx, x1 - 0.5); r.w = x1 - r.x; r.d = Math.max(0.5, nz - s.z); }
+    if (dragState.handle === 3) { r.w = Math.max(0.5, nx - s.x); r.d = Math.max(0.5, nz - s.z); }
+    draw(); updateTotals();
+  }
+});
 
-    // الجدران
-    rooms.concat([corridor]).forEach(r => {
-      const facesCorrPlus = Math.abs((r.z + r.d) - corridor.z) < 0.02;      // جداره الجنوبي على الممر
-      const facesCorrMinus = Math.abs(r.z - (corridor.z + corridor.d)) < 0.02; // جداره الشمالي على الممر
-      const isCorr = r === corridor;
-      if (!isCorr) {
-        wallX(r.x, r.x + r.w, r.z, facesCorrMinus ? r.x + r.w / 2 : null, matWall);
-        wallX(r.x, r.x + r.w, r.z + r.d, facesCorrPlus ? r.x + r.w / 2 : null, matWall);
+planCanvas.addEventListener('pointerup', () => {
+  if (dragState && dragState.mode === 'new') {
+    const x = Math.min(dragState.ax, dragState.bx), z = Math.min(dragState.az, dragState.bz);
+    const w = Math.abs(dragState.bx - dragState.ax), d = Math.abs(dragState.bz - dragState.az);
+    if (w >= 1 && d >= 1) {
+      const r = addRoom(x, z, w, d, document.getElementById('roomType').value);
+      selected = r.id;
+      updateTotals();
+    }
+  }
+  dragState = null;
+  draw();
+});
+
+/* ---------- أزرار ---------- */
+document.querySelectorAll('#tools .tb').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#tools .tb').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    tool = b.dataset.tool;
+  });
+});
+
+document.getElementById('roomType').addEventListener('change', e => {
+  const r = plan.rooms.find(x => x.id === selected);
+  if (r) { r.type = e.target.value; draw(); updateTotals(); }
+});
+
+document.getElementById('addRoom').addEventListener('click', () => {
+  const maxX = plan.rooms.length ? Math.max(...plan.rooms.map(r => r.x + r.w)) : 0;
+  const r = addRoom(maxX + 0.5, 0, 3.5, 3.5, document.getElementById('roomType').value);
+  selected = r.id;
+  fitView(); draw(); updateTotals();
+});
+
+document.getElementById('delRoom').addEventListener('click', () => {
+  if (!selected) return;
+  plan.rooms = plan.rooms.filter(r => r.id !== selected);
+  selected = null;
+  draw(); updateTotals();
+});
+
+document.getElementById('clearAll').addEventListener('click', () => {
+  plan.rooms = []; plan.doors = []; plan.windows = []; selected = null; nextId = 1;
+  draw(); updateTotals();
+});
+
+document.getElementById('tpl2').addEventListener('click', () => template('2'));
+document.getElementById('tpl3').addEventListener('click', () => template('3'));
+document.getElementById('tplStudio').addEventListener('click', () => template('studio'));
+
+window.addEventListener('resize', () => { resizePlan(); fitView(); draw(); });
+
+/* ---------- بدء ---------- */
+resizePlan();
+template('2');
+setTimeout(() => { resizePlan(); fitView(); draw(); }, 60);
+
+
+/* ============================================================
+   الجزء 3D: خامات، حيطان بفتحات، أرضيات، سقف، إضاءة نهار
+   ============================================================ */
+const H = 2.75;        // ارتفاع السقف
+const TH = 0.12;       // سمك الحيطة
+
+let renderer, scene, camera, sun, envRT;
+let wallBoxes = [];    // للتصادم
+let ceilingGroup = null;
+let built = false;
+
+/* ---------- خامات إجرائية ---------- */
+function canvasTex(drawFn, w, h, rep) {
+  const cv = document.createElement('canvas');
+  cv.width = w || 512; cv.height = h || 512;
+  drawFn(cv.getContext('2d'), cv.width, cv.height);
+  const t = new THREE.CanvasTexture(cv);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  if (rep) t.repeat.set(rep[0], rep[1]);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+function woodTexture() {
+  return canvasTex((c, w, h) => {
+    c.fillStyle = '#b98d5f'; c.fillRect(0, 0, w, h);
+    const plank = h / 8;
+    for (let i = 0; i < 8; i++) {
+      const tone = 0.82 + Math.random() * 0.3;
+      c.fillStyle = 'rgb(' + Math.round(185 * tone) + ',' + Math.round(141 * tone) + ',' + Math.round(95 * tone) + ')';
+      c.fillRect(0, i * plank, w, plank - 2);
+      c.strokeStyle = 'rgba(90,60,35,.35)'; c.lineWidth = 1;
+      for (let g = 0; g < 6; g++) {
+        c.beginPath();
+        const y = i * plank + 6 + g * (plank / 7);
+        c.moveTo(0, y);
+        for (let x = 0; x <= w; x += 32) c.lineTo(x, y + Math.sin(x / 40 + i) * 1.6);
+        c.stroke();
       }
-      wallZ(r.z, r.z + r.d, r.x, null, matWall);
-      wallZ(r.z, r.z + r.d, r.x + r.w, null, matWall);
-    });
-
-    // سقف ولمبات
-    rooms.concat([corridor]).forEach(r => {
-      const ceil = new THREE.Mesh(
-        new THREE.BoxGeometry(r.w - 0.04, 0.08, r.d - 0.04),
-        new THREE.MeshStandardMaterial({ color: st.ceil, roughness: 1 })
-      );
-      ceil.position.set(r.x + r.w / 2, WALL_H + 0.02, r.z + r.d / 2);
-      scene.add(ceil);
-      const lamp = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.22, 0.22, 0.06, 16),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff3d6, emissiveIntensity: 1 })
-      );
-      lamp.position.set(r.x + r.w / 2, WALL_H - 0.05, r.z + r.d / 2);
-      scene.add(lamp);
-      const pl = new THREE.PointLight(0xfff1d8, 0.32, Math.max(r.w, r.d) * 1.1, 2);
-      pl.position.set(r.x + r.w / 2, WALL_H - 0.25, r.z + r.d / 2);
-      scene.add(pl);
-    });
-
-    // أثاث
-    rooms.forEach(r => furnish(r, st));
-
-    // نقطة البداية: أول الممر
-    pos.set(corridor.x + 0.7, 1.6, corridor.z + corridor.d / 2);
-    yaw = -Math.PI / 2; pitch = 0;
-
-    built = true;
-    $('loading').style.display = 'none';
-
-    // فتح على غرفة معينة: #r1 و #r2 ...
-    const m = (location.hash || '').match(/^#r(\d+)$/);
-    if (m) {
-      const r = rooms[parseInt(m[1], 10) - 1];
-      if (r) {
-        const v = roomView(r);
-        pos.set(v.stand.x, 1.6, v.stand.z);
-        yaw = Math.atan2(-(v.look.x - v.stand.x), -(v.look.z - v.stand.z));
-      }
+      c.fillStyle = 'rgba(60,40,20,.25)';
+      c.fillRect(0, i * plank + plank - 2, w, 2);
     }
+  }, 512, 512, [2, 2]);
+}
 
-    updateRoomName();
-    resize();
-    loop();
-  }
+function tileTexture(base) {
+  return canvasTex((c, w, h) => {
+    c.fillStyle = base || '#cfd4d2'; c.fillRect(0, 0, w, h);
+    const n = 4, s = w / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const t = 0.94 + Math.random() * 0.1;
+      c.fillStyle = 'rgba(255,255,255,' + (t - 0.9) + ')';
+      c.fillRect(i * s + 2, j * s + 2, s - 4, s - 4);
+      c.strokeStyle = 'rgba(120,130,128,.45)'; c.lineWidth = 2;
+      c.strokeRect(i * s + 1, j * s + 1, s - 2, s - 2);
+    }
+  }, 512, 512, [3, 3]);
+}
 
-  function addBox(cx, cy, cz, w, h, d, mat, collide) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+function plasterTexture(base) {
+  return canvasTex((c, w, h) => {
+    c.fillStyle = base || '#f0ece3'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) {
+      c.fillStyle = 'rgba(0,0,0,' + (Math.random() * 0.022) + ')';
+      c.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+    }
+  }, 256, 256, [2, 2]);
+}
+
+const MAT = {};
+function initMaterials() {
+  MAT.wall = new THREE.MeshStandardMaterial({ map: plasterTexture('#efe9dd'), roughness: .95, metalness: 0 });
+  MAT.wallOut = new THREE.MeshStandardMaterial({ color: 0xe6e0d4, roughness: .95 });
+  MAT.wood = new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: .55, metalness: .02 });
+  MAT.tile = new THREE.MeshStandardMaterial({ map: tileTexture('#cdd3d1'), roughness: .35, metalness: .02 });
+  MAT.bathTile = new THREE.MeshStandardMaterial({ map: tileTexture('#c9d6d8'), roughness: .3 });
+  MAT.balcony = new THREE.MeshStandardMaterial({ map: tileTexture('#c8c2b4'), roughness: .6 });
+  MAT.ceil = new THREE.MeshStandardMaterial({ color: 0xfbfaf6, roughness: 1 });
+  MAT.glass = new THREE.MeshPhysicalMaterial({
+    color: 0xdfeef2, roughness: 0.06, metalness: 0, transmission: 0.92,
+    thickness: 0.02, transparent: true, opacity: 0.55, side: THREE.DoubleSide, ior: 1.45
+  });
+  MAT.frame = new THREE.MeshStandardMaterial({ color: 0x4a4f4d, roughness: .5, metalness: .3 });
+  MAT.door = new THREE.MeshStandardMaterial({ color: 0xd8cfc0, roughness: .7 });
+  MAT.sofa = new THREE.MeshStandardMaterial({ color: 0x8d9c9a, roughness: 1 });
+  MAT.woodF = new THREE.MeshStandardMaterial({ color: 0x8d6e4a, roughness: .75 });
+  MAT.white = new THREE.MeshStandardMaterial({ color: 0xf4f3ef, roughness: .8 });
+  MAT.dark = new THREE.MeshStandardMaterial({ color: 0x2f3835, roughness: .6 });
+  MAT.bed = new THREE.MeshStandardMaterial({ color: 0xf2f1ec, roughness: 1 });
+  MAT.rug = new THREE.MeshStandardMaterial({ color: 0xb9b0a2, roughness: 1 });
+}
+
+/* ---------- بناء حيطة بفتحات ---------- */
+function wallGroup(wl, openings) {
+  const g = new THREE.Group();
+  const len = wl.e - wl.s;
+  const isV = wl.orient === 'v';
+  g.position.set(isV ? wl.c : wl.s, 0, isV ? wl.s : wl.c);
+  g.rotation.y = isV ? -Math.PI / 2 : 0;
+
+  function box(w, h, d, cx, cy, cz, mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat || MAT.wall);
     m.position.set(cx, cy, cz);
-    scene.add(m);
-    if (collide) wallBoxes.push({ x0: cx - w / 2, x1: cx + w / 2, z0: cz - d / 2, z1: cz + d / 2 });
+    m.castShadow = true; m.receiveShadow = true;
+    g.add(m);
     return m;
   }
 
-  // جدار على محور X (طوله في اتجاه x) عند z ثابت، مع فتحة باب اختيارية في منتصف gapCenter
-  function wallX(x0, x1, z, gapCenter, mat) {
-    const t = TH / 2;
-    if (gapCenter == null) {
-      addBox((x0 + x1) / 2, WALL_H / 2, z, x1 - x0, WALL_H, TH, mat, true);
-      return;
+  const ops = openings.slice().sort((a, b) => a.from - b.from);
+  const colSpans = [];
+  let t = 0;
+  ops.forEach(op => {
+    if (op.from > t + 0.02) { box(op.from - t, H, TH, (t + op.from) / 2, H / 2, 0); colSpans.push([t, op.from]); }
+    // تحت الفتحة
+    if (op.sill > 0.02) { box(op.to - op.from, op.sill, TH, (op.from + op.to) / 2, op.sill / 2, 0); colSpans.push([op.from, op.to]); }
+    // فوق الفتحة
+    if (op.head < H - 0.02) box(op.to - op.from, H - op.head, TH, (op.from + op.to) / 2, (H + op.head) / 2, 0);
+    // زجاج
+    if (op.kind === 'window') {
+      const gl = new THREE.Mesh(new THREE.BoxGeometry(op.to - op.from - 0.08, op.head - op.sill - 0.08, 0.03), MAT.glass);
+      gl.position.set((op.from + op.to) / 2, (op.sill + op.head) / 2, 0);
+      g.add(gl);
+      const fr = new THREE.Mesh(new THREE.BoxGeometry(op.to - op.from, 0.06, TH + 0.02), MAT.frame);
+      fr.position.set((op.from + op.to) / 2, op.sill + 0.03, 0); g.add(fr);
+      const fr2 = fr.clone(); fr2.position.y = op.head - 0.03; g.add(fr2);
     }
-    const g0 = gapCenter - DOOR / 2, g1 = gapCenter + DOOR / 2;
-    if (g0 - x0 > 0.05) addBox((x0 + g0) / 2, WALL_H / 2, z, g0 - x0, WALL_H, TH, mat, true);
-    if (x1 - g1 > 0.05) addBox((g1 + x1) / 2, WALL_H / 2, z, x1 - g1, WALL_H, TH, mat, true);
-    // عتبة فوق الباب
-    addBox((g0 + g1) / 2, WALL_H - 0.25, z, DOOR, 0.5, TH, mat, false);
-  }
-
-  // جدار على محور Z عند x ثابت
-  function wallZ(z0, z1, x, gapCenter, mat) {
-    if (gapCenter == null) {
-      addBox(x, WALL_H / 2, (z0 + z1) / 2, TH, WALL_H, z1 - z0, mat, true);
-      return;
+    // باب
+    if (op.kind === 'door') {
+      const leaf = new THREE.Mesh(new THREE.BoxGeometry(op.to - op.from - 0.06, op.head - 0.06, 0.045), MAT.door);
+      leaf.castShadow = true;
+      const pivot = new THREE.Group();
+      pivot.position.set(op.from + 0.03, 0, 0);
+      leaf.position.set((op.to - op.from) / 2, (op.head - 0.06) / 2 + 0.02, 0);
+      pivot.add(leaf);
+      pivot.rotation.y = -Math.PI / 2.6;  // مفتوح
+      g.add(pivot);
+      const jamb = new THREE.Mesh(new THREE.BoxGeometry(op.to - op.from + 0.08, 0.06, TH + 0.02), MAT.frame);
+      jamb.position.set((op.from + op.to) / 2, op.head, 0); g.add(jamb);
     }
-    const g0 = gapCenter - DOOR / 2, g1 = gapCenter + DOOR / 2;
-    if (g0 - z0 > 0.05) addBox(x, WALL_H / 2, (z0 + g0) / 2, TH, WALL_H, g0 - z0, mat, true);
-    if (z1 - g1 > 0.05) addBox(x, WALL_H / 2, (g1 + z1) / 2, TH, WALL_H, z1 - g1, mat, true);
+    t = Math.max(t, op.to);
+  });
+  if (t < len - 0.02) { box(len - t, H, TH, (t + len) / 2, H / 2, 0); colSpans.push([t, len]); }
+
+  // تصادم لكل جزء صلب (الفتحات بتفضل مفتوحة للمشي)
+  const pad = 0.09;
+  colSpans.forEach(([a, b]) => {
+    if (b - a < 0.05) return;
+    if (isV) wallBoxes.push({ x0: wl.c - pad, x1: wl.c + pad, z0: wl.s + a, z1: wl.s + b });
+    else wallBoxes.push({ x0: wl.s + a, x1: wl.s + b, z0: wl.c - pad, z1: wl.c + pad });
+  });
+
+  return g;
+}
+
+/* ---------- أثاث ---------- */
+function furnishRoom(r, group) {
+  const cx = r.x + r.w / 2, cz = r.z + r.d / 2;
+  const put = (mesh, x, y, z, ry) => { mesh.position.set(x, y, z); if (ry) mesh.rotation.y = ry; mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh); };
+  const box = (w, h, d, mat) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+
+  if (r.type === 'living') {
+    const sw = Math.min(2.3, r.w * 0.5);
+    put(box(sw, 0.42, 0.95, MAT.sofa), cx, 0.21, r.z + 0.85);
+    put(box(sw, 0.55, 0.2, MAT.sofa), cx, 0.45, r.z + 0.42);
+    put(box(1.05, 0.32, 0.6, MAT.woodF), cx, 0.16, cz + 0.5);
+    put(box(1.6, 0.02, 1.1, MAT.rug), cx, 0.012, cz + 0.4);
+    const tv = box(Math.min(1.5, r.w * 0.4), 0.75, 0.06, MAT.dark);
+    put(tv, cx, 1.25, r.z + r.d - 0.12);
+    put(box(0.9, 0.45, 0.35, MAT.woodF), r.x + 0.6, 0.22, r.z + r.d - 0.35);
+  } else if (r.type === 'bedroom') {
+    const bw = Math.min(1.75, r.w * 0.55), bl = Math.min(2.0, r.d * 0.55);
+    put(box(bw, 0.4, bl, MAT.bed), cx, 0.2, cz + 0.2);
+    put(box(bw, 0.14, bl * 0.32, MAT.white), cx, 0.47, cz + 0.2 - bl * 0.3);
+    put(box(0.55, 2.0, Math.min(1.5, r.d * 0.45), MAT.woodF), r.x + 0.32, 1.0, cz);
+    put(box(0.45, 0.5, 0.45, MAT.woodF), r.x + 0.85, 0.25, cz - 0.8);
+  } else if (r.type === 'kitchen') {
+    put(box(0.6, 0.88, Math.min(r.d - 0.9, 3.2), MAT.white), r.x + 0.33, 0.44, cz);
+    put(box(Math.min(r.w - 0.9, 2.6), 0.88, 0.6, MAT.white), cx + 0.3, 0.44, r.z + 0.33);
+    put(box(Math.min(r.w - 0.9, 2.6), 0.7, 0.35, MAT.woodF), cx + 0.3, 1.65, r.z + 0.22);
+    put(box(0.55, 0.05, 0.55, MAT.dark), r.x + 0.33, 0.9, cz + 0.6);
+  } else if (r.type === 'bath') {
+    put(box(0.45, 0.42, 0.62, MAT.white), cx, 0.21, r.z + 0.45);
+    put(box(0.6, 0.85, 0.42, MAT.white), cx, 0.42, r.z + r.d - 0.4);
+    put(box(0.08, 0.6, 0.9, MAT.glass), r.x + r.w - 0.45, 1.1, cz);
+  } else if (r.type === 'balcony') {
+    put(box(r.w * 0.5, 0.45, 0.45, MAT.woodF), cx, 0.22, cz);
   }
+}
 
-  /* ---------- أثاث بسيط ---------- */
-  function furnish(r, st) {
-    const cx = r.x + r.w / 2, cz = r.z + r.d / 2;
-    const wood = new THREE.MeshStandardMaterial({ color: st.accent, roughness: .8 });
-    const fabric = new THREE.MeshStandardMaterial({ color: 0x8fa3a0, roughness: 1 });
-    const white = new THREE.MeshStandardMaterial({ color: 0xf2f2ef, roughness: .9 });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x39423f, roughness: .7 });
+/* ---------- بناء المشهد ---------- */
+function buildWorld() {
+  const canvas = document.getElementById('c');
+  if (!renderer) {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+  }
+  renderer.setSize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight, false);
 
-    if (r.name.indexOf('صالة') !== -1) {
-      addBox(cx, 0.22, r.z + 0.9, Math.min(2.2, r.w * 0.55), 0.44, 0.9, fabric, true);
-      addBox(cx, 0.2, r.z + 2.1, 1.0, 0.4, 0.6, wood, true);
-      addBox(cx, 0.9, r.z + r.d - 0.25, Math.min(1.8, r.w * 0.45), 0.9, 0.18, dark, false);
-    } else if (r.name.indexOf('مطبخ') !== -1) {
-      addBox(r.x + 0.35, 0.45, cz, 0.6, 0.9, r.d * 0.7, white, true);
-      addBox(cx + 0.4, 0.45, r.z + 0.35, r.w * 0.5, 0.9, 0.6, white, true);
-      addBox(cx + 0.4, 1.55, r.z + 0.3, r.w * 0.5, 0.7, 0.35, wood, false);
-    } else if (r.name.indexOf('غرفة نوم') !== -1) {
-      addBox(cx, 0.28, cz, Math.min(1.9, r.w * 0.62), 0.55, 1.6, white, true);
-      addBox(cx, 0.62, cz - 0.55, Math.min(1.9, r.w * 0.62), 0.15, 0.5, fabric, false);
-      addBox(r.x + 0.35, 1.1, cz, 0.55, 2.2, Math.min(1.4, r.d * 0.5), wood, true);
-    } else if (r.name.indexOf('حمام') !== -1) {
-      addBox(cx, 0.22, r.z + 0.5, 0.45, 0.44, 0.6, white, true);
-      addBox(cx, 0.42, r.z + r.d - 0.45, 0.55, 0.85, 0.45, white, true);
-    } else if (r.name === 'مخزن') {
-      addBox(cx, 0.8, cz, Math.min(0.8, r.w * 0.5), 1.6, Math.min(0.6, r.d * 0.4), wood, true);
+  if (!scene) {
+    scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    scene.environment = envRT.texture;
+    initMaterials();
+  }
+  wallBoxes = [];
+  ceilingGroup = new THREE.Group();
+  scene.add(ceilingGroup);
+
+  // سماء
+  const skyTex = canvasTex((c, w, h) => {
+    const g = c.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#bcd8ea'); g.addColorStop(0.55, '#e8f1f5'); g.addColorStop(1, '#f6f1e6');
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+  }, 64, 256);
+  skyTex.mapping = THREE.EquirectangularReflectionMapping;
+  scene.background = skyTex;
+
+  const walls = deriveWalls();
+  const minX = Math.min(...plan.rooms.map(r => r.x)) - 6;
+  const maxX = Math.max(...plan.rooms.map(r => r.x + r.w)) + 6;
+  const minZ = Math.min(...plan.rooms.map(r => r.z)) - 6;
+  const maxZ = Math.max(...plan.rooms.map(r => r.z + r.d)) + 6;
+
+  // أرضية خارجية
+  const ground = new THREE.Mesh(new THREE.BoxGeometry(maxX - minX, 0.2, maxZ - minZ),
+    new THREE.MeshStandardMaterial({ color: 0xdcd6c8, roughness: 1 }));
+  ground.position.set((minX + maxX) / 2, -0.16, (minZ + maxZ) / 2);
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // أرضيات وسقف الغرف
+  plan.rooms.forEach(r => {
+    const mat = r.type === 'kitchen' ? MAT.tile : r.type === 'bath' ? MAT.bathTile : r.type === 'balcony' ? MAT.balcony : MAT.wood;
+    const f = new THREE.Mesh(new THREE.BoxGeometry(r.w - 0.02, 0.08, r.d - 0.02), mat);
+    f.position.set(r.x + r.w / 2, -0.04, r.z + r.d / 2);
+    f.receiveShadow = true;
+    scene.add(f);
+    const cl = new THREE.Mesh(new THREE.BoxGeometry(r.w, 0.08, r.d), MAT.ceil);
+    cl.position.set(r.x + r.w / 2, H + 0.04, r.z + r.d / 2);
+    cl.receiveShadow = true;
+    ceilingGroup.add(cl);
+    furnishRoom(r, scene);
+  });
+
+  // الحيطان بفتحاتهم
+  walls.forEach(wl => {
+    const len = wl.e - wl.s;
+    const ops = [];
+    const interior = wl.a && wl.b;
+    // أبواب المستخدم
+    plan.doors.forEach(d => {
+      if (d.orient !== wl.orient || Math.abs(d.c - wl.c) > 0.05) return;
+      const p = d.pos - wl.s;
+      if (p > 0.1 && p < len - 0.1) ops.push({ from: p - 0.45, to: p + 0.45, sill: 0, head: 2.1, kind: 'door' });
+    });
+    // شبابيك المستخدم
+    plan.windows.forEach(d => {
+      if (d.orient !== wl.orient || Math.abs(d.c - wl.c) > 0.05) return;
+      const p = d.pos - wl.s;
+      if (p > 0.2 && p < len - 0.2) ops.push({ from: p - 0.8, to: p + 0.8, sill: 0.95, head: 2.25, kind: 'window' });
+    });
+    // تلقائي: باب بين غرفتين متلاصقتين
+    if (interior && len > 1.4 && !ops.some(o => o.kind === 'door')) {
+      ops.push({ from: len / 2 - 0.45, to: len / 2 + 0.45, sill: 0, head: 2.1, kind: 'door' });
     }
-  }
+    // تلقائي: شباك في حيطة خارجية طويلة
+    if (!interior && len > 2.6 && !ops.some(o => o.kind === 'window')) {
+      ops.push({ from: len / 2 - 0.8, to: len / 2 + 0.8, sill: 0.95, head: 2.25, kind: 'window' });
+    }
+    // منع التراكب
+    ops.sort((a, b) => a.from - b.from);
+    const clean = [];
+    let lastEnd = -1;
+    ops.forEach(o => {
+      o.from = Math.max(0.05, o.from);
+      o.to = Math.min(len - 0.05, o.to);
+      if (o.from >= lastEnd && o.to > o.from + 0.3) { clean.push(o); lastEnd = o.to; }
+    });
+    scene.add(wallGroup(wl, clean));
+  });
 
-  /* نقطة الوقوف والنظر داخل غرفة: وقوف في ركن ناحية الباب، نظر على الركن المقابل */
-  function roomView(r) {
-    const below = Math.abs((r.z + r.d) - corridor.z) < 0.06;
-    const sx = r.x + r.w * 0.22;
-    const sz = below ? r.z + r.d - 0.75 : r.z + 0.75;
-    const lx = r.x + r.w * 0.82;
-    const lz = below ? r.z + 0.55 : r.z + r.d - 0.55;
-    return { stand: { x: sx, z: sz }, look: { x: lx, z: lz } };
+  // شمس
+  if (!sun) {
+    sun = new THREE.DirectionalLight(0xfff2da, 2.6);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.bias = -0.0004;
+    sun.shadow.normalBias = 0.03;
+    scene.add(sun);
+    scene.add(sun.target);
+    scene.add(new THREE.HemisphereLight(0xdff0ff, 0xc9c0ae, 0.55));
+    const fill = new THREE.DirectionalLight(0xffffff, 0.35);
+    fill.position.set(-8, 6, -6);
+    scene.add(fill);
   }
+  const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
+  sun.position.set(cx + 7, 11, cz + 6);
+  sun.target.position.set(cx, 0, cz);
+  sun.target.updateMatrixWorld();
+  const sc = sun.shadow.camera;
+  sc.left = -(maxX - minX) / 2 - 3; sc.right = (maxX - minX) / 2 + 3;
+  sc.top = (maxZ - minZ) / 2 + 3; sc.bottom = -(maxZ - minZ) / 2 - 3;
+  sc.near = 1; sc.far = 60;
+  sc.updateProjectionMatrix();
 
-  /* ---------- التحكم ---------- */
-  let lastT = 0;
-  function loop(now) {
-    raf = requestAnimationFrame(loop);
-    if (!lastT) lastT = now || performance.now();
-    const dt = Math.min(0.05, Math.max(0.001, ((now || performance.now()) - lastT) / 1000));
-    lastT = now || performance.now();
-    if (tourState) stepTour(dt);
-    else stepWalk(dt);
-    camera.position.copy(pos);
+  // كاميرا
+  const startRoom = plan.rooms.slice().sort((a, b) => b.w * b.d - a.w * a.d)[0];
+  camera = new THREE.PerspectiveCamera(66, (canvas.clientWidth || 390) / (canvas.clientHeight || 844), 0.05, 120);
+  camera.rotation.order = 'YXZ';
+  camPos.set(startRoom.x + startRoom.w / 2, 1.6, startRoom.z + startRoom.d * 0.75);
+  yaw = 0; pitch = -0.02;
+
+  built = true;
+  document.getElementById('loading').style.display = 'none';
+  updateRoomLabel();
+}
+
+
+/* ============================================================
+   الكاميرا والمشي والجولة والتسجيل
+   ============================================================ */
+const camPos = new THREE.Vector3(0, 1.6, 0);
+let yaw = 0, pitch = -0.02;
+let keys = {};
+let raf = null, lastT = 0;
+let tourPts = null, tourI = 0, tourT = 0, tourSpeed = 0.95;
+let overhead = false, savedCam = null;
+let recorder = null, chunks = [], recording = false;
+
+const stageEl = document.getElementById('stage');
+const canvasEl = document.getElementById('c');
+
+function roomLabelAt(x, z) {
+  const r = plan.rooms.find(r => x > r.x && x < r.x + r.w && z > r.z && z < r.z + r.d);
+  return r ? ROOM_TYPES[r.type].label : '—';
+}
+function updateRoomLabel() {
+  document.getElementById('roomName').textContent = roomLabelAt(camPos.x, camPos.z);
+}
+
+function blocked(x, z) {
+  for (let i = 0; i < wallBoxes.length; i++) {
+    const b = wallBoxes[i];
+    if (x > b.x0 - 0.2 && x < b.x1 + 0.2 && z > b.z0 - 0.2 && z < b.z1 + 0.2) return true;
+  }
+  return false;
+}
+
+function loop(now) {
+  raf = requestAnimationFrame(loop);
+  if (!lastT) lastT = now || performance.now();
+  const dt = Math.min(0.05, Math.max(0.001, ((now || performance.now()) - lastT) / 1000));
+  lastT = now || performance.now();
+
+  if (!overhead) {
+    if (tourPts) stepTour(dt); else stepWalk(dt);
+    camera.position.copy(camPos);
     camera.rotation.y = yaw;
     camera.rotation.x = pitch;
-    renderer.render(scene, camera);
   }
+  renderer.render(scene, camera);
+}
 
-  function blocked(x, z) {
-    for (let i = 0; i < wallBoxes.length; i++) {
-      const b = wallBoxes[i];
-      if (x > b.x0 - 0.22 && x < b.x1 + 0.22 && z > b.z0 - 0.22 && z < b.z1 + 0.22) return true;
-    }
-    return false;
-  }
+function stepWalk(dt) {
+  const speed = 2.3 * dt;
+  let f = 0, s = 0;
+  if (keys.f) f += 1;
+  if (keys.b) f -= 1;
+  if (keys.l) s -= 1;
+  if (keys.r) s += 1;
+  if (!f && !s) return;
+  const dx = Math.sin(yaw) * -f * speed + Math.cos(yaw) * s * speed;
+  const dz = Math.cos(yaw) * -f * speed - Math.sin(yaw) * s * speed;
+  const nx = camPos.x + dx, nz = camPos.z + dz;
+  if (!blocked(nx, camPos.z)) camPos.x = nx;
+  if (!blocked(camPos.x, nz)) camPos.z = nz;
+  updateRoomLabel();
+}
 
-  function stepWalk(dt) {
-    const speed = 2.4 * dt;
-    let f = 0, s = 0;
-    if (keys.f) f += 1;
-    if (keys.b) f -= 1;
-    if (keys.l) s -= 1;
-    if (keys.r) s += 1;
-    if (!f && !s) return;
-    const dx = Math.sin(yaw) * -f * speed + Math.cos(yaw) * s * speed;
-    const dz = Math.cos(yaw) * -f * speed - Math.sin(yaw) * s * speed;
-    const nx = pos.x + dx, nz = pos.z + dz;
-    if (!blocked(nx, pos.z)) pos.x = nx;
-    if (!blocked(pos.x, nz)) pos.z = nz;
-    updateRoomName();
-  }
-
-  function updateRoomName() {
-    const all = rooms.concat([corridor]);
-    const r = all.find(r => pos.x > r.x && pos.x < r.x + r.w && pos.z > r.z && pos.z < r.z + r.d);
-    if (r) $('roomName').textContent = r.name;
-  }
-
-  /* ---------- الجولة التلقائية ---------- */
-  function buildTourPath() {
-    const cy = corridor.z + corridor.d / 2;
-    const pts = [{ x: corridor.x + 0.9, z: cy, look: { x: corridor.x + corridor.w - 0.5, z: cy } }];
-    rooms.forEach(r => {
-      const cx = r.x + r.w / 2;
-      const below = Math.abs((r.z + r.d) - corridor.z) < 0.06;
-      const doorZ = below ? r.z + r.d - 0.5 : r.z + 0.5;
-      const farZ = below ? r.z + Math.min(0.9, r.d * 0.35) : r.z + r.d - Math.min(0.9, r.d * 0.35);
-      const v = roomView(r);
-      pts.push({ x: cx, z: cy, look: { x: cx + (r.x > corridor.x + 0.2 ? -1.6 : 1.6), z: cy } });
-      pts.push({ x: cx, z: doorZ, look: { x: v.look.x, z: v.look.z } });
-      pts.push({ x: v.stand.x, z: v.stand.z, look: v.look });
-      pts.push({ x: cx, z: doorZ, look: { x: cx, z: cy } });
-      pts.push({ x: cx, z: cy, look: { x: cx, z: cy } });
+/* ---------- مسار الجولة من الأبواب ---------- */
+function buildTourPath() {
+  const walls = deriveWalls();
+  const conns = [];
+  walls.forEach(wl => {
+    if (!wl.a || !wl.b) return;
+    const len = wl.e - wl.s;
+    let doorPos = null;
+    plan.doors.forEach(d => {
+      if (doorPos === null && d.orient === wl.orient && Math.abs(d.c - wl.c) < 0.06 && d.pos > wl.s + 0.2 && d.pos < wl.e - 0.2) doorPos = d.pos;
     });
-    return pts;
-  }
-
-  function startTour(withRecording) {
-    const pts = buildTourPath();
-    tourState = { pts, i: 0, t: 0, seg: 2.1 };
-    if (withRecording) startRecording();
-  }
-
-  function stepTour(dt) {
-    const t = tourState;
-    t.t += dt;
-    const a = t.pts[t.i], b = t.pts[Math.min(t.i + 1, t.pts.length - 1)];
-    const k = Math.min(1, t.t / t.seg);
-    const ease = k * k * (3 - 2 * k);
-    pos.x = a.x + (b.x - a.x) * ease;
-    pos.z = a.z + (b.z - a.z) * ease;
-    pos.y = 1.6;
-    const look = b.look || b;
-    const tx = look.x - pos.x, tz = look.z - pos.z;
-    if (Math.abs(tx) + Math.abs(tz) > 0.05) {
-      let target = Math.atan2(-tx, -tz);
-      let diff = target - yaw;
-      while (diff > Math.PI) diff -= Math.PI * 2;
-      while (diff < -Math.PI) diff += Math.PI * 2;
-      yaw += diff * Math.min(1, dt * 3.2);
-    }
-    pitch = -0.04;
-    updateRoomName();
-    if (k >= 1) {
-      t.i++; t.t = 0;
-      if (t.i >= t.pts.length - 1) {
-        tourState = null;
-        if (recording) setTimeout(stopRecording, 400);
-        toast('خلصت الجولة');
-      }
-    }
-  }
-
-  /* ---------- تسجيل الفيديو ---------- */
-  function startRecording() {
-    if (!window.MediaRecorder) { toast('التسجيل مش مدعوم في المتصفح ده'); return; }
-    try {
-      const stream = $('c').captureStream(30);
-      const types = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
-      const mime = types.find(t => MediaRecorder.isTypeSupported(t)) || '';
-      recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 2500000 } : undefined);
-      chunks = [];
-      recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-      recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: 'video/webm' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'جولة-الشقة.webm';
-        document.body.appendChild(a); a.click();
-        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-        recording = false;
-        toast('الفيديو اتحمل ✅');
-      };
-      recorder.start();
-      recording = true;
-      toast('بسجل الجولة…');
-    } catch (e) {
-      toast('مقدرتش أسجل — جرّب من متصفح تاني');
-    }
-  }
-
-  function stopRecording() {
-    if (recorder && recorder.state !== 'inactive') recorder.stop();
-  }
-
-  /* ---------- توست ---------- */
-  let tT;
-  function toast(msg) {
-    const el = $('toast2');
-    el.textContent = msg;
-    el.classList.add('on');
-    clearTimeout(tT);
-    tT = setTimeout(() => el.classList.remove('on'), 2200);
-  }
-
-  /* ---------- أحداث ---------- */
-  function resize() {
-    if (!renderer) return;
-    const c = $('c');
-    const w = c.clientWidth || window.innerWidth;
-    const h = c.clientHeight || window.innerHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-  window.addEventListener('resize', resize);
-
-  // لمس/سحب للبُص
-  let drag = null;
-  const canvas = $('c');
-  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; });
-  canvas.addEventListener('pointermove', e => {
-    if (!drag) return;
-    yaw = drag.yaw - (e.clientX - drag.x) * 0.006;
-    pitch = Math.max(-0.9, Math.min(0.9, drag.pitch - (e.clientY - drag.y) * 0.005));
-  });
-  canvas.addEventListener('pointerup', () => { drag = null; });
-  canvas.addEventListener('pointercancel', () => { drag = null; });
-
-  // أزرار المشي
-  document.querySelectorAll('#pad button').forEach(b => {
-    const m = b.dataset.m;
-    const on = e => { e.preventDefault(); keys[m === 'f' ? 'f' : m === 'b' ? 'b' : m === 'l' ? 'l' : 'r'] = true; tourState = null; };
-    const off = e => { e.preventDefault(); keys[m === 'f' ? 'f' : m === 'b' ? 'b' : m === 'l' ? 'l' : 'r'] = false; };
-    b.addEventListener('pointerdown', on);
-    b.addEventListener('pointerup', off);
-    b.addEventListener('pointerleave', off);
-    b.addEventListener('pointercancel', off);
+    if (doorPos === null && len > 1.5) doorPos = (wl.s + wl.e) / 2;
+    if (doorPos === null) return;
+    const pt = wl.orient === 'v' ? { x: wl.c, z: doorPos } : { x: doorPos, z: wl.c };
+    conns.push({ a: wl.a, b: wl.b, pt });
   });
 
-  window.addEventListener('keydown', e => {
-    const k = { ArrowUp: 'f', ArrowDown: 'b', ArrowLeft: 'l', ArrowRight: 'r', w: 'f', s: 'b', a: 'l', d: 'r' }[e.key];
-    if (k) { keys[k] = true; tourState = null; e.preventDefault(); }
-  });
-  window.addEventListener('keyup', e => {
-    const k = { ArrowUp: 'f', ArrowDown: 'b', ArrowLeft: 'l', ArrowRight: 'r', w: 'f', s: 'b', a: 'l', d: 'r' }[e.key];
-    if (k) keys[k] = false;
-  });
-
-  // أزرار الواجهة
-  $('tour').addEventListener('click', () => startTour(false));
-  $('rec').addEventListener('click', () => {
-    if (!built) return;
-    startTour(true);
-  });
-  $('close').addEventListener('click', () => {
-    $('stage').classList.remove('on');
-    stopRecording();
-    tourState = null;
-    if (raf) { cancelAnimationFrame(raf); raf = null; }
-  });
-
-  // اختيار التشطيب
-  let styleKey = 'oak';
-  document.querySelectorAll('#styles .chip').forEach(c => {
-    c.addEventListener('click', () => {
-      document.querySelectorAll('#styles .chip').forEach(x => x.classList.remove('on'));
-      c.classList.add('on');
-      styleKey = c.dataset.k;
+  const start = plan.rooms.slice().sort((p, q) => q.w * q.d - p.w * p.d)[0];
+  if (!start) return [];
+  const visited = new Set([start.id]);
+  const pts = [{ x: start.x + start.w / 2, z: start.z + start.d * 0.72 }];
+  const queue = [start.id];
+  while (queue.length) {
+    const id = queue.shift();
+    conns.forEach(c => {
+      if (c.a !== id && c.b !== id) return;
+      const other = c.a === id ? c.b : c.a;
+      if (visited.has(other)) return;
+      const room = plan.rooms.find(r => r.id === other);
+      if (!room) return;
+      visited.add(other);
+      pts.push({ x: c.pt.x, z: c.pt.z });
+      pts.push({ x: room.x + room.w / 2, z: room.z + room.d / 2 });
+      queue.push(other);
     });
-  });
+  }
+  return pts;
+}
 
-  $('area').addEventListener('input', () => {
-    $('areaVal').textContent = $('area').value;
-  });
+function startTour(withRec) {
+  tourPts = buildTourPath();
+  tourI = 0; tourT = 0;
+  if (tourPts.length < 2) { toast('محتاج غرفتين على الأقل عشان الجولة'); tourPts = null; return; }
+  camPos.set(tourPts[0].x, 1.6, tourPts[0].z);
+  if (withRec) startRecording();
+}
 
-  $('start').addEventListener('click', () => {
-    const type = $('layout').value;
-    const area = parseInt($('area').value, 10);
-    $('stage').classList.add('on');
-    $('loading').style.display = 'grid';
-    setTimeout(() => {
-      build(type, area, styleKey);
-      setTimeout(resize, 60);
-    }, 30);
-  });
-})();
+function stepTour(dt) {
+  const a = tourPts[tourI], b = tourPts[Math.min(tourI + 1, tourPts.length - 1)];
+  const dist = Math.hypot(b.x - a.x, b.z - a.z);
+  const dur = Math.max(1.1, dist / tourSpeed);
+  tourT += dt;
+  const k = Math.min(1, tourT / dur);
+  const e = k * k * (3 - 2 * k);
+  camPos.x = a.x + (b.x - a.x) * e;
+  camPos.z = a.z + (b.z - a.z) * e;
+  camPos.y = 1.6;
+  const tx = b.x - camPos.x, tz = b.z - camPos.z;
+  if (Math.abs(tx) + Math.abs(tz) > 0.08) {
+    const target = Math.atan2(-tx, -tz);
+    let diff = target - yaw;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    yaw += diff * Math.min(1, dt * 3.5);
+  }
+  pitch = -0.03;
+  updateRoomLabel();
+  if (k >= 1) {
+    tourI++; tourT = 0;
+    if (tourI >= tourPts.length - 1) {
+      tourPts = null;
+      if (recording) setTimeout(stopRecording, 500);
+      toast('خلصت الجولة');
+    }
+  }
+}
+
+/* ---------- تسجيل ---------- */
+function startRecording() {
+  if (!window.MediaRecorder) { toast('التسجيل مش مدعوم في المتصفح ده'); return; }
+  try {
+    const stream = canvasEl.captureStream(30);
+    const types = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    const mime = types.find(t => MediaRecorder.isTypeSupported(t)) || '';
+    recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 3_000_000 } : undefined);
+    chunks = [];
+    recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'جولة-الشقة.webm';
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      recording = false;
+      toast('الفيديو اتحمل ✅');
+    };
+    recorder.start();
+    recording = true;
+    toast('بسجل الجولة…');
+  } catch (err) {
+    toast('مقرتش أسجل — جرّب متصفح تاني');
+  }
+}
+function stopRecording() {
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+}
+
+/* ---------- توست ---------- */
+let toastT;
+function toast(msg) {
+  const el = document.getElementById('toast2');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('on'), 2200);
+}
+
+/* ---------- أحداث ---------- */
+let dragLook = null;
+canvasEl.addEventListener('pointerdown', e => { dragLook = { x: e.clientX, y: e.clientY, yaw, pitch }; });
+canvasEl.addEventListener('pointermove', e => {
+  if (!dragLook) return;
+  yaw = dragLook.yaw - (e.clientX - dragLook.x) * 0.006;
+  pitch = Math.max(-0.9, Math.min(0.9, dragLook.pitch - (e.clientY - dragLook.y) * 0.005));
+  tourPts = null;
+});
+canvasEl.addEventListener('pointerup', () => { dragLook = null; });
+canvasEl.addEventListener('pointercancel', () => { dragLook = null; });
+
+document.querySelectorAll('#pad button').forEach(b => {
+  const m = b.dataset.m;
+  const on = e => { e.preventDefault(); keys[m] = true; tourPts = null; };
+  const off = e => { e.preventDefault(); keys[m] = false; };
+  b.addEventListener('pointerdown', on);
+  b.addEventListener('pointerup', off);
+  b.addEventListener('pointerleave', off);
+  b.addEventListener('pointercancel', off);
+});
+
+window.addEventListener('keydown', e => {
+  const map = { ArrowUp: 'f', ArrowDown: 'b', ArrowLeft: 'l', ArrowRight: 'r', w: 'f', s: 'b', a: 'l', d: 'r' };
+  const k = map[e.key];
+  if (k) { keys[k] = true; tourPts = null; e.preventDefault(); }
+});
+window.addEventListener('keyup', e => {
+  const map = { ArrowUp: 'f', ArrowDown: 'b', ArrowLeft: 'l', ArrowRight: 'r', w: 'f', s: 'b', a: 'l', d: 'r' };
+  const k = map[e.key];
+  if (k) keys[k] = false;
+});
+
+document.getElementById('tour').addEventListener('click', () => startTour(false));
+document.getElementById('rec').addEventListener('click', () => startTour(true));
+
+document.getElementById('doll').addEventListener('click', () => {
+  overhead = !overhead;
+  if (ceilingGroup) ceilingGroup.visible = !overhead;
+  if (overhead) {
+    savedCam = { x: camPos.x, z: camPos.z, yaw, pitch };
+    const minX = Math.min(...plan.rooms.map(r => r.x)), maxX = Math.max(...plan.rooms.map(r => r.x + r.w));
+    const minZ = Math.min(...plan.rooms.map(r => r.z)), maxZ = Math.max(...plan.rooms.map(r => r.z + r.d));
+    const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
+    const span = Math.max(maxX - minX, maxZ - minZ);
+    camera.position.set(cx, span * 1.15 + 2, cz + 0.01);
+    camera.rotation.set(-Math.PI / 2, 0, 0);
+    toast('منظر علوي — دوس تاني للرجوع');
+  } else if (savedCam) {
+    camPos.set(savedCam.x, 1.6, savedCam.z);
+    yaw = savedCam.yaw; pitch = savedCam.pitch;
+  }
+});
+
+document.getElementById('close').addEventListener('click', () => {
+  stageEl.classList.remove('on');
+  stopRecording();
+  tourPts = null;
+  if (raf) { cancelAnimationFrame(raf); raf = null; }
+});
+
+document.getElementById('start').addEventListener('click', () => {
+  if (plan.rooms.length < 1) { alert('ارسم غرفة الأول'); return; }
+  stageEl.classList.add('on');
+  document.getElementById('loading').style.display = 'grid';
+  setTimeout(() => {
+    buildWorld();
+    if (raf) cancelAnimationFrame(raf);
+    lastT = 0;
+    loop();
+  }, 40);
+});
+
+window.addEventListener('resize', () => {
+  if (!renderer) return;
+  const w = canvasEl.clientWidth || window.innerWidth;
+  const h = canvasEl.clientHeight || window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+});
 
 </script>
 </body>
